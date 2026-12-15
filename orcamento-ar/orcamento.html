@@ -1,0 +1,1476 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orçamentos de Ar</title>
+<script src="dados/base.js"></script>
+<script src="documento-pix.js"></script>
+<script src="vendor/qrcode.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0B0B0C;--card:#151518;--ink:#F4F4F5;--mut:#A1A1AA;--line:#2A2A30;--acc:#22D3EE;--acc-ink:#04252B;--soft:#0E2A30;--warn:#FBBF24;--ok:#4ADE80;--bad:#F87171;
+  --st-env-bg:rgba(255,181,71,.18);--st-env:#FFCF85;--st-ok-bg:rgba(49,196,141,.18);--st-ok:#7BE3B9;--st-bad-bg:rgba(255,105,76,.16);--st-bad:#FF9F8A}
+:root[data-theme="light"]{color-scheme:light;--bg:#F4F4F5;--card:#FFFFFF;--ink:#111113;--mut:#5B5B66;--line:#E4E4E7;--acc:#0891B2;--acc-ink:#FFFFFF;--soft:#E0F7FB;--warn:#B45309;--ok:#15803D;--bad:#DC2626;
+  --st-env-bg:rgba(255,181,71,.25);--st-env:#7A4A00;--st-ok-bg:rgba(49,196,141,.2);--st-ok:#0D6B47;--st-bad-bg:rgba(255,105,76,.15);--st-bad:#A3260E}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#F4F4F5;--card:#FFFFFF;--ink:#111113;--mut:#5B5B66;--line:#E4E4E7;--acc:#0891B2;--acc-ink:#FFFFFF;--soft:#E0F7FB;--warn:#B45309;--ok:#15803D;--bad:#DC2626;
+  --st-env-bg:rgba(255,181,71,.25);--st-env:#7A4A00;--st-ok-bg:rgba(49,196,141,.2);--st-ok:#0D6B47;--st-bad-bg:rgba(255,105,76,.15);--st-bad:#A3260E}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+a{color:inherit}
+h1{margin:0;font-size:24px;letter-spacing:-.01em}
+h2{margin:0 0 12px;font-size:16px}
+.sub{color:var(--mut);font-size:13px}
+.pg{max-width:1180px;margin:0 auto;padding:24px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:420px){.duas{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:-1px}
+input:disabled,select:disabled,textarea:disabled{opacity:.65}
+button{font:inherit;cursor:pointer;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;min-height:42px;padding:8px 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:disabled{opacity:.45;cursor:default}
+.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:700}
+.escuro{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.fantasma{border-color:transparent}
+.campo{margin-bottom:12px}
+.pergunta{font-weight:600;font-size:14px;margin-bottom:8px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+/* barra de cima */
+.topo{position:sticky;top:0;z-index:6;background:#0B0B0C;color:#F4F4F5;border-bottom:1px solid #2A2A30}
+.topo .in{max-width:1180px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:16px;height:56px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.marca img{height:30px;width:auto;border-radius:6px}
+@media (max-width:480px){.marca span:not(.ico){display:none}.topo .in{gap:8px}.nav a{padding:0 8px}}
+.marca .ico{width:28px;height:28px;border-radius:7px;background:#22D3EE;color:#04252B;display:grid;place-items:center;font-size:15px;flex:none}
+.nav{display:flex;gap:4px;margin-left:auto;height:100%}
+.nav a{display:flex;align-items:center;padding:0 12px;text-decoration:none;color:#A1A1AA;font-weight:600;font-size:14px;border-bottom:2px solid transparent}
+.nav a.on{color:#F4F4F5;border-bottom-color:#22D3EE}
+.topo button{color:#F4F4F5;border-color:#2A2A30;min-height:36px;padding:4px 10px}
+/* lista */
+.cab-lista{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .rot{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.kpi b{display:block;font-size:20px;margin-top:4px}
+.kpi .sub{font-size:12px}
+.abas{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto;scrollbar-width:none}
+.abas button{border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--mut);font-weight:600;white-space:nowrap;min-height:40px;padding:6px 14px;flex:none}
+.abas button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.filtros{display:flex;gap:10px;margin-bottom:12px}
+.filtros input{max-width:320px}
+table{width:100%;border-collapse:collapse}
+.tab-lista th{font-size:13px;color:var(--mut);font-weight:600;text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+.tab-lista td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tab-lista tr:last-child td{border-bottom:0}
+.tab-lista tbody tr{cursor:pointer}
+.tab-lista tbody tr:hover td{background:var(--soft)}
+.tab-lista .num{font-weight:600;white-space:nowrap}
+.tab-lista .cort{max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v{text-align:right!important;white-space:nowrap}
+.atraso{color:var(--st-env);font-weight:600}
+.vencida{display:block;font-size:12px;color:var(--st-bad)}
+.ligar{color:var(--st-env);font-weight:600;text-decoration:underline;cursor:pointer;background:none;border:0;padding:0;min-height:0;font-size:inherit}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--line);color:var(--mut);white-space:nowrap}
+.badge.enviado{background:var(--st-env-bg);color:var(--st-env)}
+.badge.aceito{background:var(--st-ok-bg);color:var(--st-ok)}
+.badge.recusado{background:var(--st-bad-bg);color:var(--st-bad)}
+.vazio{padding:40px 10px;text-align:center;color:var(--mut)}
+.cartoes{display:none}
+.cartao{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.cartao .l1,.cartao .l3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cartao .l2{margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cartao .l3{margin-top:6px;font-size:13px}
+@media (max-width:760px){.card.tab-wrap{display:none}.cartoes{display:block}}
+.lemb{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0}
+.lemb:first-of-type{border-top:0}
+/* editor */
+.volta{display:inline-flex;align-items:center;gap:4px;color:var(--mut);text-decoration:none;font-size:14px}
+.volta:hover{color:var(--ink)}
+.cab-ed{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.cab-ed .tit{display:flex;align-items:center;gap:12px;margin-top:4px}
+.acoes{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:640px){.acoes{display:grid;grid-template-columns:1fr 1fr;width:100%}.acoes button{width:100%}}
+.grade{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media (max-width:960px){.grade{grid-template-columns:minmax(0,1fr)}}
+.salvo{font-size:12px;color:var(--mut)}
+/* assistente */
+.assist{border-color:var(--acc)}
+.caixa{display:flex;gap:8px;align-items:stretch}
+.caixa textarea{resize:none;flex:1}
+.caixa button{flex:none}
+.mic{width:42px;padding:0;font-size:18px}
+.mic.ouvindo{background:var(--bad);border-color:var(--bad);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips button{min-height:32px;font-size:13px;padding:4px 10px;border-radius:999px;color:var(--mut)}
+.msg{padding:8px 12px;border-radius:12px;margin-bottom:8px;font-size:14px;max-width:92%}
+.msg.eu{background:var(--bg);border:1px solid var(--line);margin-left:auto}
+.msg.ia{background:var(--soft)}
+.msg.ia ul{margin:6px 0 0;padding-left:18px;color:var(--warn);font-size:13px}
+.msg.erro{background:transparent;border:1px solid var(--bad);color:var(--bad)}
+.pensando::after{content:"…";animation:pisca 1s infinite}
+@keyframes pisca{50%{opacity:.2}}
+/* aparelhos */
+.ar{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.ar:first-child{border-top:0;padding-top:0;margin-top:0}
+.ar-topo{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.ar-topo input{font-weight:600}
+.ar-grade{display:grid;grid-template-columns:150px 1fr;gap:12px 16px}
+@media (max-width:560px){.ar-grade{grid-template-columns:1fr}}
+.area{display:flex;align-items:center;gap:8px}
+.area input{font-size:20px;font-weight:600;max-width:100px;text-align:center}
+.opcoes{display:grid;gap:6px}
+.opcoes.c5{grid-template-columns:repeat(5,1fr)}
+.opcoes.c4{grid-template-columns:repeat(4,1fr)}
+.opcoes.c3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:560px){.opcoes.c4{grid-template-columns:repeat(2,1fr)}}
+.op{flex-direction:column;gap:1px;padding:6px 4px;text-align:center;line-height:1.2;min-height:40px;font-size:14px}
+.op small{color:var(--mut);font-size:12px}
+.op.on{border-color:var(--acc);background:var(--soft);font-weight:600}
+.op.on small{color:var(--ink)}
+.op.ind::after{content:"indicado";font-size:10px;color:var(--acc);font-weight:600}
+.linha{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.linha .sub{display:block}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);margin:0;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--acc);flex:none}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:40px;padding:0;font-size:20px;line-height:1}
+.step output{min-width:48px;text-align:center;font-weight:600}
+.liga{display:flex;gap:16px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+details>summary{cursor:pointer;color:var(--acc);font-size:14px;font-weight:600;list-style:none;padding:6px 0}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"+ "}
+details[open]>summary::before{content:"− "}
+.aviso{color:var(--warn);font-size:13px;margin-top:6px}
+.add{width:100%;border-style:dashed;color:var(--acc);font-weight:600;margin-top:14px}
+/* serviço aceito */
+.srv-grade{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 16px;align-items:start}
+@media (max-width:960px){.srv-grade{grid-template-columns:minmax(0,1fr)}}
+.tres{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px}
+@media (max-width:560px){.tres{grid-template-columns:1fr 1fr}.tres>:last-child{grid-column:1/3}}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+@media (max-width:560px){.checks{grid-template-columns:1fr}}
+.opcoes.c2{grid-template-columns:1fr 1fr}
+.badge.et-agendar{background:var(--st-env-bg);color:var(--st-env)}
+.badge.et-agendado{background:var(--soft);color:var(--acc)}
+.badge.et-concluido{background:var(--st-ok-bg);color:var(--st-ok)}
+.pix{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.pix .qr{background:#fff;border-radius:10px;max-width:220px;margin:0 auto 10px}
+.pix .qr svg{display:block;width:100%;height:auto}
+/* itens */
+.itens-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.itens-cab h2{margin:0}
+.tab-itens th{font-size:13px;color:var(--mut);font-weight:600;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.tab-itens td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tab-itens input{min-height:36px;padding:6px 8px;text-align:right}
+.tab-itens input.nome{text-align:left}
+.tab-itens .w-q{width:70px}.tab-itens .w-u{width:110px}.tab-itens .w-d{width:70px}.tab-itens .w-t{width:120px}.tab-itens .w-x{width:40px}
+.it-nome{font-weight:500}
+.it-sub{font-size:12px;color:var(--mut)}
+.it-sub .auto{color:var(--acc)}
+.it-q{display:block;text-align:right;padding-right:8px}
+.x{border:0;color:var(--mut);min-height:34px;width:34px;padding:0}
+.x:hover{color:var(--bad)}
+.g td{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:700;padding-top:14px!important}
+.rot-m{display:none}
+@media (max-width:700px){
+  .tab-itens thead{display:none}
+  .tab-itens tr.it{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .tab-itens tr.it td{border:0;padding:0}
+  .tab-itens tr.it td.c-nome{grid-column:1/4}
+  .tab-itens tr.it td.c-x{grid-column:4;grid-row:1}
+  .tab-itens tr.it td.c-t{grid-column:1/5;text-align:right}
+  .tab-itens tr.g{display:block}.tab-itens tr.g td{display:block;border:0}
+  .rot-m{display:block;font-size:11px;color:var(--mut);margin-bottom:2px;text-align:left}
+  .rot-m.rot-t{display:inline}
+  .tab-itens .w-q,.tab-itens .w-u,.tab-itens .w-d,.tab-itens .w-t{width:auto}
+}
+/* lateral */
+.tot-l{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:14px}
+.tot-l span:first-child{color:var(--mut)}
+.tot-g{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.tot-g b{font-size:26px;letter-spacing:-.01em}
+.mini-k{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mini-k div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.mini-k b{display:block;font-size:16px}
+.lucro b{color:var(--ok)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.trio button{flex-direction:column;align-items:flex-start;gap:1px;padding:10px;text-align:left}
+.trio button b{font-size:16px}
+.trio button.on{border-color:var(--acc);background:var(--soft)}
+/* catálogo */
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:0;width:min(520px,94vw);max-height:80vh}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dlg-cab{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dlg-corpo{padding:12px 16px;overflow:auto;max-height:60vh}
+.prod{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 4px}
+.prod:hover{background:var(--soft)}
+/* ajustes */
+.aju{max-width:720px}
+.preco{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center;padding:4px 0;font-size:14px}
+.preco small{color:var(--mut);display:block;font-size:11px}
+.logo-prev{height:48px;border-radius:8px;display:block;margin-top:8px}
+.mini td,.mini th{padding:5px 4px;font-size:13px;border-bottom:1px solid var(--line);text-align:left}
+.fontes a{color:var(--acc);font-size:12px;word-break:break-all;display:block}
+.rolar{overflow-x:auto}
+/* barra do celular */
+.barra{display:none}
+@media (max-width:960px){
+  body.ed{padding-bottom:76px}
+  body.ed .barra{display:block;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:5}
+  .barra .in{display:flex;align-items:center;gap:8px;padding:10px 16px}
+  .barra .total{flex:1;min-width:0}
+  .barra .total b{display:block;font-size:20px;color:var(--acc);white-space:nowrap}
+}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+/* folha A4 do orçamento */
+.folha-fundo{background:#D4D4D8;min-height:100vh;padding:24px 8px}
+.folha-bar{max-width:210mm;margin:0 auto 16px;display:flex;justify-content:space-between;gap:8px}
+.folha-bar button{background:#fff;color:#111;border-color:#ccc}
+.folha-bar .pri{background:#0891B2;color:#fff;border-color:#0891B2}
+.folha{background:#fff;color:#101416;width:210mm;max-width:100%;min-height:297mm;margin:0 auto;padding:16mm;box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:10.5pt;line-height:1.4}
+.folha .f-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:4px solid #0891B2;padding-bottom:18px}
+.folha .f-logo{max-height:19mm;max-width:70mm;display:block}
+.folha .f-emp{font-size:15pt;font-weight:800}
+.folha .f-linhas p{margin:0;font-size:8.5pt;color:#56636a}
+.folha .f-num{text-align:right}
+.folha .f-rot{font-size:7.5pt;text-transform:uppercase;letter-spacing:.16em;color:#56636a;margin:0 0 3px}
+.folha .f-num .n{font-size:17pt;font-weight:800;margin:0}
+.folha .f-val{display:inline-block;margin-top:4px;background:#CFFAFE;color:#0E4F5C;font-weight:700;font-size:8.5pt;padding:2px 8px}
+.folha .f-partes{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:18px 0;border-bottom:1px solid #dce0dc}
+.folha .f-partes p{margin:0}
+.folha table{width:100%;border-collapse:collapse;margin-top:18px}
+.folha thead th{background:#101416;color:#fff;font-size:7.5pt;text-transform:uppercase;letter-spacing:.08em;padding:7px 8px;text-align:left;font-weight:700}
+.folha tbody td{padding:7px 8px;border-bottom:1px solid #dce0dc;vertical-align:top}
+.folha tbody tr{break-inside:avoid}
+.folha .r{text-align:right;white-space:nowrap}
+.folha .cinza{color:#56636a}
+.folha .f-it-sub{font-size:8.5pt;color:#56636a}
+.folha .f-baixo{display:grid;grid-template-columns:1fr 240px;gap:28px;margin-top:18px;break-inside:avoid}
+.folha .f-cond>div{margin-bottom:10px}
+.folha .f-cond p{margin:0;white-space:pre-line;font-size:9.5pt}
+.folha .f-tl{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #eceee9}
+.folha .f-tl span:first-child{color:#56636a}
+.folha .f-tot{margin-top:8px;background:#101416;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:baseline}
+.folha .f-tot span{font-size:7.5pt;text-transform:uppercase;letter-spacing:.1em}
+.folha .f-tot b{font-size:15pt;color:#22D3EE}
+.folha .f-pg{margin-top:8px;font-size:9pt;color:#56636a;text-align:right}
+.folha .f-opc{margin-top:18px;break-inside:avoid}
+.folha .f-assin{display:flex;gap:40px;margin-top:46px;break-inside:avoid}
+.folha .f-assin div{flex:1;border-top:1px solid #333;padding-top:4px;text-align:center;font-size:9pt}
+.folha .f-rod{margin-top:22px;padding-top:10px;border-top:1px solid #dce0dc;font-size:8.5pt;color:#56636a}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  body>*:not(#app){display:none!important}
+  .topo,.folha-bar{display:none!important}
+  .folha-fundo{background:#fff;padding:0}
+  .folha{box-shadow:none;width:auto;min-height:auto;margin:0}
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="in">
+    <a class="marca" href="#/" id="marca"></a>
+    <nav class="nav">
+      <a href="#/" data-r="lista">Orçamentos</a>
+      <a href="#/servicos" data-r="servicos">Serviços</a>
+      <a href="#/ajustes" data-r="ajustes">Ajustes</a>
+    </nav>
+    <button id="btnTema" title="Trocar claro / escuro" aria-label="Trocar claro / escuro">◐</button>
+  </div>
+</header>
+<main id="app"></main>
+<div class="barra"><div class="in">
+  <div class="total"><span class="sub">Total</span><b id="barTotal">R$ 0</b></div>
+  <button id="barPdf">PDF</button>
+  <button class="pri" id="barWhats">WhatsApp</button>
+</div></div>
+<dialog id="catalogo">
+  <div class="dlg-cab"><b>Adicionar serviço</b><button class="x" data-fechar aria-label="Fechar">✕</button></div>
+  <div class="dlg-corpo">
+    <input id="catBusca" placeholder="Buscar serviço" style="margin-bottom:8px">
+    <div id="catLista"></div>
+  </div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const B = window.BASE;
+const $ = id => document.getElementById(id);
+const app = $('app');
+if(!B){ app.innerHTML='<p class="pg">Base de preços não encontrada. Rode <code>python coletar_precos.py</code> na pasta do projeto.</p>'; return; }
+
+// ================================================================ utilidades
+const TAM = [9000,12000,18000,24000,30000];
+const r2 = v => Math.round((+v||0)*100)/100;
+const brl = v => (Math.round(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const brl2 = v => (r2(v)).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const dec = v => (r2(v)).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const mil = t => (t/1000)+' mil';
+const nf = v => (v||0).toLocaleString('pt-BR');
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dataBR = iso => iso ? new Date(iso.length===10? iso+'T12:00:00' : iso).toLocaleDateString('pt-BR') : '—';
+const hojeISO = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+const maisDias = (n, base) => { const d = base? new Date(base) : new Date(); d.setDate(d.getDate()+(+n||0)); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+const diasDesde = iso => Math.floor((new Date(hojeISO()+'T12:00:00') - new Date(iso.slice(0,10)+'T12:00:00'))/864e5);
+const ler = (k,p) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):p; }catch(e){ return p; } };
+const gravar = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } };
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const pct = v => Number.isFinite(+v) ? Math.min(100,Math.max(0,+v)) : 0;
+/** "1.234,56", "1234.56" ou "1234" → número. Vazio ou inválido → null. */
+function lerDinheiro(t){
+  const s = String(t).replace(/[^\d,.-]/g,'').trim(); if(!s) return null;
+  const n = Number(s.includes(',') ? s.replace(/\./g,'').replace(',','.') : s);
+  return Number.isFinite(n) && n>=0 ? r2(n) : null;
+}
+function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),2400); }
+
+// ================================================================ base de preços
+const TIPOS = {inverter_quente_frio:'Quente e frio (inverter)', inverter_frio:'Só frio (inverter)', on_off:'Convencional (mais barato)'};
+const FAIXAS = [['p25','Econômico'],['mediana','Médio'],['p75','Top'],['cliente','Cliente já tem']];
+const ROT = {p25:'econômico',mediana:'médio',p75:'top'};
+const NIVEIS = [['min','Amigo −15%',-15],['tipico','Normal',0],['max','Difícil +20%',20]];
+const ext = Object.fromEntries(B.servicos.extras.map(s=>[s.id,s]));
+const servs = B.servicos.servicos_avulsos;
+const KWH_REF = {9000:34,12000:42,18000:50,24000:66,30000:82}, FATOR_ONOFF = 1.55, HORAS_REF = 2080/12;
+
+const PRECO_IDS = [...TAM.map(t=>'inst_'+t), 'metro_14_38','metro_14_12','suporte','eletrica', ...servs.map(s=>s.id)];
+function precoMercado(id, nivel){
+  if(id.startsWith('inst_')) return B.servicos.instalacao.por_btu[id.slice(5)][nivel];
+  const s = ext[id] || servs.find(x=>x.id===id); return s[nivel];
+}
+function nomePreco(id){
+  if(id.startsWith('inst_')) return 'Instalação '+mil(+id.slice(5))+' BTU';
+  return (ext[id]||servs.find(x=>x.id===id)).nome;
+}
+// Catálogo do botão "Adicionar serviço": serviços avulsos e extras que fazem sentido sozinhos
+const CATALOGO = [...servs.map(s=>({id:s.id, nome:s.nome, un:'serviço'})),
+  {id:'metro_14_38', nome:ext.metro_14_38.nome, un:'m'}, {id:'metro_14_12', nome:ext.metro_14_12.nome, un:'m'},
+  {id:'suporte', nome:ext.suporte.nome, un:'un'}, {id:'eletrica', nome:ext.eletrica.nome, un:'un'}];
+const CUSTOS_PADRAO = {inst_peq:260, inst_grande:350, metro_peq:65, metro_grande:90, suporte:60, eletrica:120, higienizacao:25, gas:90, outros:0};
+const CUSTOS_NOMES = {inst_peq:'Material da instalação até 12 mil (kit 3 m, cabo, dreno, fita)', inst_grande:'Material da instalação 18 mil ou mais', metro_peq:'Metro de tubo 1/4" + 3/8"', metro_grande:'Metro de tubo 1/4" + 1/2"', suporte:'Suporte da condensadora', eletrica:'Material do ponto elétrico', higienizacao:'Produtos por higienização', gas:'Gás por carga', outros:'Outros custos por orçamento'};
+function custoServ(id){
+  if(!id) return 0;
+  if(id==='metro_14_38') return C.custos.metro_peq;
+  if(id==='metro_14_12') return C.custos.metro_grande;
+  if(id==='suporte') return C.custos.suporte;
+  if(id==='eletrica') return C.custos.eletrica;
+  if(id.startsWith('higien')||id==='limpeza_simples'||id==='preventiva') return C.custos.higienizacao;
+  if(id.startsWith('gas_')) return C.custos.gas;
+  return 0;
+}
+
+// ================================================================ ajustes da empresa
+function cfgPadrao(){
+  return {nome:'', fone:'', doc:'', cidade:'Caxias do Sul', logo:'', pix:5, parcelas:10, juros:0, validade:7, prazo:7, seguir:3, garantia:90, google:'', pixTipo:'doc', pixChave:'', tarifa:1.20, horas:8,
+    obs:'Garantia de 90 dias na instalação. Aparelho com garantia de fábrica.',
+    precos:Object.fromEntries(PRECO_IDS.map(id=>[id,precoMercado(id,'tipico')])), custos:{...CUSTOS_PADRAO}};
+}
+let C = Object.assign(cfgPadrao(), ler('orcar-config',{}));
+C.precos = Object.assign(cfgPadrao().precos, C.precos||{}); C.custos = Object.assign({...CUSTOS_PADRAO}, C.custos||{});
+const salvarCfg = () => gravar('orcar-config', C);
+const pagtoPadrao = () => `Pix com ${nf(C.pix)}% de desconto ou ${C.parcelas}x no cartão${C.juros?'':' sem juros'}`;
+const PAGTO_SUGESTOES = () => [pagtoPadrao(), 'À vista no Pix', '50% na aprovação e 50% na instalação', `${C.parcelas}x no cartão`, 'Entrada no Pix e o resto no cartão'];
+
+// ================================================================ orçamentos (guardados no navegador)
+const STATUS = {rascunho:'Rascunho', enviado:'Enviado', aceito:'Aceito', recusado:'Recusado'};
+let L = ler('orcar-orcamentos', null);
+const gravarL = () => gravar('orcar-orcamentos', L);
+
+/** Próximo número do ano. Número usado não volta, nem depois de excluir o orçamento. */
+function proxNumero(){
+  const ano = new Date().getFullYear(), seq = ler('orcar-seq', {});
+  const maior = Math.max(seq[ano]||0, ...L.filter(q=>q.numero.startsWith(`ORC-${ano}-`)).map(q=>+q.numero.slice(9)||0));
+  seq[ano] = maior+1; gravar('orcar-seq', seq);
+  return `ORC-${ano}-${String(maior+1).padStart(4,'0')}`;
+}
+function devolverNumero(numero){
+  const ano = +numero.slice(4,8), n = +numero.slice(9), seq = ler('orcar-seq', {});
+  if(seq[ano]===n){ seq[ano]=n-1; gravar('orcar-seq', seq); }
+}
+function arNovo(){ return {nome:'', area:'', pessoas:2, eletronicos:1, sol:false, btu:9000, manual:false, tipo:'inverter_quente_frio', faixa:'mediana', modelo:'', metros:3, suporte:true, eletrica:false}; }
+function orcNovo(){
+  const agora = new Date().toISOString();
+  return {id:uid(), numero:proxNumero(), status:'rascunho', criado:agora, atualizado:agora, enviadoEm:null, aceitoEm:null, mexido:false,
+    cliNome:'', cliFone:'', cliDoc:'', cliEnd:'', nivel:'tipico', desconto:0, margemAp:0, validadeAte:maisDias(C.validade), prazo:C.prazo,
+    pagamento:pagtoPadrao(), deslocamento:0, obs:C.obs, mandarOpcoes:false, ars:[arNovo()], itens:[], ajustes:{}};
+}
+
+// ================================================================ cálculo
+function carga(a){
+  if(!(a.area>0)) return 0;
+  let c = a.area*600 + Math.max(0,a.pessoas-1)*600 + a.eletronicos*600;
+  if(a.sol) c *= 1.1;
+  return Math.round(c);
+}
+const indicado = c => TAM.find(t=>t>=c) || 30000;
+/** Ar sem potência escolhida à mão segue a indicada pelo cômodo (antes só acontecia ao desenhar a tela). */
+function ajustarBtu(q){ q.ars.forEach(a=>{ const c=carga(a); if(!a.manual && c) a.btu=indicado(c); }); }
+function est(btu,tipo){ const e = B.estatisticas[btu]||{}; return e[tipo]||e.todos; }
+function aparelho(a, faixa, forcado){
+  if(faixa==='cliente') return null;
+  if(!forcado && a.modelo!=='' && B.aparelhos[a.modelo]){ const m=B.aparelhos[a.modelo]; return {valor:m.preco, nome:m.nome}; }
+  const e = est(a.btu,a.tipo);
+  return {valor:e[faixa], nome:`Ar split ${mil(a.btu)} BTU ${TIPOS[a.tipo].toLowerCase().replace(' (mais barato)','')}, modelo ${ROT[faixa]}`};
+}
+const fatorNivel = q => 1 + (NIVEIS.find(n=>n[0]===q.nivel)||NIVEIS[1])[2]/100;
+const mo = (q,id) => Math.round(C.precos[id]*fatorNivel(q));
+const linhaBruto = l => r2(l.qtd*l.unit);
+const linhaTotal = l => { const b=linhaBruto(l); return r2(b - b*pct(l.desc)/100); };
+
+/** Todas as linhas do orçamento: as que vêm dos aparelhos (automáticas) e as que a pessoa pôs. */
+function montar(q, faixa){
+  if(q.fechado && !faixa) return q.fechado.o;
+  ajustarBtu(q);
+  const linhas = [];
+  const auto = (l, i) => { const o = q.ajustes[l.key];
+    if(o){ if(o.unit!=null && !(faixa && l.ap)) l.unit=o.unit; l.desc=o.desc||0; l.mudou = o.unit!=null; }
+    linhas.push(Object.assign({desc:0, auto:true, un:'un'}, l)); };
+  q.ars.forEach((a,i)=>{
+    const g = a.nome || `Ar ${i+1}`, f = (faixa && a.faixa!=='cliente') ? faixa : a.faixa;
+    const ap = aparelho(a, f, !!faixa), grande = a.btu>=18000;
+    if(ap) auto({key:`ar${i}-ap`, g, nome:ap.nome, qtd:1, unit:Math.round(ap.valor*(1+(q.margemAp||0)/100)), custo:ap.valor, ap:true});
+    auto({key:`ar${i}-inst`, g, nome:`Instalação completa ${mil(a.btu)} BTU (vácuo, teste e até 3 m)`, qtd:1, unit:mo(q,'inst_'+a.btu), custo: grande? C.custos.inst_grande : C.custos.inst_peq});
+    const extra = Math.max(0,a.metros-3);
+    if(extra>0) auto({key:`ar${i}-tubo`, g, nome:`Tubulação extra ${grande?'1/4" + 1/2"':'1/4" + 3/8"'}`, qtd:extra, un:'m', unit:mo(q, grande?'metro_14_12':'metro_14_38'), custo:(grande?C.custos.metro_grande:C.custos.metro_peq)*extra});
+    if(a.suporte) auto({key:`ar${i}-sup`, g, nome:'Suporte da condensadora', qtd:1, unit:mo(q,'suporte'), custo:C.custos.suporte});
+    if(a.eletrica) auto({key:`ar${i}-ele`, g, nome:'Ponto elétrico exclusivo com disjuntor', qtd:1, unit:mo(q,'eletrica'), custo:C.custos.eletrica});
+  });
+  q.itens.forEach(it=>{
+    const unit = it.unit==null && it.ref ? mo(q,it.ref) : (+it.unit||0);
+    const un = (CATALOGO.find(c=>c.id===it.ref)||{}).un || 'un';
+    linhas.push({key:it.id, g: it.ref? 'Serviços' : 'Outros itens', nome:it.nome, qtd:+it.qtd||0, unit, desc:+it.desc||0, un, ref:it.ref, manual:true, custo:custoServ(it.ref)*(+it.qtd||0)});
+  });
+  const bruto = r2(linhas.reduce((t,l)=>t+linhaBruto(l),0));
+  const sub = r2(linhas.reduce((t,l)=>t+linhaTotal(l),0));
+  const descGeral = r2(sub*pct(q.desconto)/100), desloc = Math.max(0, r2(q.deslocamento));
+  const total = r2(sub - descGeral + desloc);
+  const custo = r2(linhas.reduce((t,l)=>t+(l.custo||0),0) + (C.custos.outros||0));
+  return {linhas, bruto, descontos:r2(bruto-sub+descGeral), descLinhas:r2(bruto-sub), descGeral, desloc, total, custo, lucro:r2(total-custo)};
+}
+/** Pix e cartão valem como estavam no aceite; antes disso, como estão em Ajustes. */
+const cond = q => q.fechado ? q.fechado.cond : {pix:C.pix||0, parcelas:C.parcelas, juros:C.juros||0};
+function parcela(total, k = C){
+  const n = Math.max(1, k.parcelas|0), i = (k.juros||0)/100;
+  if(!i) return {n, valor: total/n, total, semJuros:true};
+  const v = total*i/(1-Math.pow(1+i,-n)); return {n, valor:v, total:v*n, semJuros:false};
+}
+function consumo(q){
+  ajustarBtu(q);
+  let kwh=0, kwhOnOff=0, temInverter=false;
+  const fator = (C.horas||8)*30/HORAS_REF;
+  q.ars.forEach(a=>{ const ref=KWH_REF[a.btu]*fator, inv = a.tipo!=='on_off';
+    kwh += inv? ref : ref*FATOR_ONOFF; kwhOnOff += ref*FATOR_ONOFF; if(inv) temInverter=true; });
+  return {kwh, reais:kwh*C.tarifa, economiaAno: temInverter? (kwhOnOff-kwh)*C.tarifa*12 : 0};
+}
+const temAparelho = q => q.ars.some(a=>a.faixa!=='cliente');
+const NOMES_FAIXA = {p25:'Econômico',mediana:'Médio',p75:'Top'};
+
+// ================================================================ navegação
+let Q = null;           // orçamento aberto no editor
+let conversa = [];      // conversa com o assistente sobre o orçamento aberto
+let rotaAtual = '';
+function sairDoEditor(){
+  // Orçamento aberto e largado sem mexer não fica sujando a lista
+  if(Q && !Q.mexido && Q.status==='rascunho'){ L = L.filter(x=>x.id!==Q.id); gravarL(); devolverNumero(Q.numero); }
+  Q = null;
+}
+function rota(){
+  const h = location.hash.replace(/^#/,'') || '/';
+  const m = h.match(/^\/orcamento\/([^/]+)(\/pdf|\/os)?$/);
+  if(Q && !(m && m[1]===Q.id)) sairDoEditor();
+  document.body.classList.toggle('ed', !!(m && !m[2]));
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on', a.dataset.r === (h.startsWith('/ajustes')?'ajustes':h.startsWith('/servicos')?'servicos':'lista')));
+  document.title = 'Orçamentos de Ar';
+  if(m){
+    const q = L.find(x=>x.id===m[1]);
+    if(!q){ location.hash = '#/'; return; }
+    if(Q!==q){ conversa = []; pixAberto = null; }
+    if(m[2]==='/os' && !(q.status==='aceito' && q.servico)){ location.hash = '#/orcamento/'+q.id; return; }
+    Q = q;
+    if(!m[2]) document.title = `${q.numero} · Orçamentos de Ar`;
+    if(m[2]==='/os') paginaOS(); else if(m[2]) paginaPdf(); else paginaEditor();
+  } else if(h.startsWith('/ajustes')) paginaAjustes();
+  else if(h.startsWith('/servicos')) paginaServicos();
+  else if(h==='/novo'){ const q = orcNovo(); L.unshift(q); gravarL(); location.replace('#/orcamento/'+q.id); return; }
+  else paginaLista();
+  if(h!==rotaAtual) window.scrollTo(0,0);
+  rotaAtual = h;
+}
+window.addEventListener('hashchange', rota);
+function marca(){ $('marca').innerHTML = (C.logo?`<img src="${C.logo}" alt="">`:'<span class="ico">❄</span>') + `<span>${esc(C.nome||'Orçamento de ar')}</span>`; }
+
+// ================================================================ WhatsApp
+async function copiar(t){
+  try{ await navigator.clipboard.writeText(t); return true; }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); const ok=document.execCommand('copy'); ta.remove(); return ok; }
+}
+function abrirWhats(fone, t){
+  let f=(fone||'').replace(/\D/g,''); if(f.length<10) return false;
+  if(!f.startsWith('55')) f='55'+f; window.open('https://wa.me/'+f+'?text='+encodeURIComponent(t),'_blank','noopener'); return true;
+}
+const primeiro = n => (n||'').trim().split(/\s+/)[0] || '';
+function textoWhats(q){
+  const o=montar(q), p=parcela(o.total), nome=primeiro(q.cliNome);
+  const T=[`${nome?`Olá, ${nome}! `:'Olá! '}Segue o orçamento *${q.numero}*${C.nome?` da ${C.nome}`:''}:`];
+  let g=''; o.linhas.forEach(l=>{ if(l.g!==g){ g=l.g; T.push('',`*${g}*`); }
+    T.push(`• ${l.nome}${l.qtd!==1?` (${nf(l.qtd)} ${l.un})`:''}: ${brl2(linhaTotal(l))}${l.desc?` (${nf(l.desc)}% de desconto)`:''}`); });
+  T.push('');
+  if(o.descGeral) T.push(`Desconto: − ${brl2(o.descGeral)}`);
+  if(o.desloc) T.push(`Deslocamento: ${brl2(o.desloc)}`);
+  T.push(`*Total: ${brl2(o.total)}*`);
+  T.push(`No Pix: ${brl2(o.total*(1-(C.pix||0)/100))}${C.pix?` (${nf(C.pix)}% de desconto)`:''}`);
+  T.push(`No cartão: ${p.n}x de ${brl2(p.valor)}${p.semJuros?' sem juros':''}`);
+  if(q.mandarOpcoes && temAparelho(q)){
+    T.push('', '*Outras opções de aparelho:*');
+    ['p25','mediana','p75'].forEach(f=>{ const m=montar(q,f), pp=parcela(m.total); T.push(`• ${NOMES_FAIXA[f]}: ${brl2(m.total)} (${pp.n}x ${brl2(pp.valor)})`); });
+  }
+  if(q.ars.length){ const c=consumo(q); T.push('', `Conta de luz estimada: ${brl(c.reais)} por mês (${C.horas} h por dia).`); }
+  T.push('');
+  if(q.prazo) T.push(`Instalação em até ${q.prazo} dias após a aprovação.`);
+  T.push(`Válido até ${dataBR(q.validadeAte)}.`);
+  if(q.obs) T.push(q.obs);
+  return T.join('\n');
+}
+function msgRetorno(q){ return `Oi ${primeiro(q.cliNome)}, tudo bem? Passando pra saber se ficou alguma dúvida no orçamento ${q.numero} do ar-condicionado. Se quiser, consigo ajustar alguma coisa.`; }
+function msgHigien(q){ return `Oi ${primeiro(q.cliNome)}, tudo bem? Já faz quase um ano da instalação do teu ar. A higienização anual deixa ele gelando melhor e gastando menos luz. Quer que eu agende?`; }
+
+// ================================================================ página: lista de orçamentos
+let abaLista = 'esperando';
+const ABAS = [['esperando','Aguardando retorno'],['rascunho','Rascunhos'],['aceito','Aceitos'],['recusado','Recusados'],['todos','Todos']];
+function acompanhamento(q){
+  const dias = q.enviadoEm ? diasDesde(q.enviadoEm) : null;
+  const atrasado = q.status==='enviado' && dias!==null && dias >= (C.seguir||3);
+  const quando = dias===null ? '—' : dias===0 ? 'hoje' : `há ${dias} ${dias===1?'dia':'dias'}`;
+  const vencida = q.status==='enviado' && q.validadeAte && q.validadeAte < hojeISO();
+  return {atrasado, quando, vencida};
+}
+function paginaLista(){
+  const soma = st => L.filter(q=>q.status===st).reduce((t,q)=>t+q.total,0);
+  const conta = st => L.filter(q=>q.status===st).length;
+  const decididos = conta('aceito')+conta('recusado');
+  const enviados = L.filter(q=>q.status!=='rascunho').length;
+  const lucroAceito = L.filter(q=>q.status==='aceito').reduce((t,q)=>t+(q.lucro||0),0);
+  const lemb = L.filter(q=>q.status==='aceito' && q.servico?.concluidoEm && diasDesde(q.servico.concluidoEm)>=300);
+  app.innerHTML = `<div class="pg">
+    <div class="cab-lista">
+      <div><h1>Orçamentos</h1><div class="sub">Tudo que foi cotado, e quem está esperando uma ligação tua.</div></div>
+      <a href="#/novo"><button class="pri">+ Novo orçamento</button></a>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span class="rot">Aguardando retorno</span><b>${brl(soma('enviado'))}</b><span class="sub">${conta('enviado')} ${conta('enviado')===1?'orçamento':'orçamentos'}</span></div>
+      <div class="kpi"><span class="rot">Aceitos</span><b>${brl(soma('aceito'))}</b><span class="sub">${conta('aceito')} · lucro ${brl(lucroAceito)}</span></div>
+      <div class="kpi"><span class="rot">Taxa de aceite</span><b>${decididos? Math.round(conta('aceito')/decididos*100)+'%' : '—'}</b><span class="sub">de ${decididos} ${decididos===1?'decidido':'decididos'}</span></div>
+      <div class="kpi"><span class="rot">Enviados</span><b>${enviados}</b><span class="sub">no total</span></div>
+    </div>
+    ${lemb.length?`<section class="card"><h2>Hora da higienização</h2>${lemb.map(q=>`<div class="lemb"><div><b>${esc(q.cliNome||'Sem nome')}</b><div class="sub">Instalou há ${Math.floor(diasDesde(q.servico.concluidoEm)/30)} meses · ${q.numero}</div></div><button data-higien="${q.id}">Chamar no WhatsApp</button></div>`).join('')}</section>`:''}
+    <div class="abas" role="tablist">${ABAS.map(([k,r])=>`<button data-aba="${k}" class="${abaLista===k?'on':''}" aria-pressed="${abaLista===k}">${r}</button>`).join('')}</div>
+    <div class="filtros"><input id="busca" placeholder="Buscar cliente ou número" value="${esc(paginaLista.busca||'')}"></div>
+    <section class="card tab-wrap" style="padding:0"><div id="tabLista"></div></section>
+    <div class="cartoes" id="cartoes"></div>
+  </div>`;
+  desenharLista();
+}
+function desenharLista(){
+  const busca = (paginaLista.busca||'').toLowerCase();
+  let l = L.filter(q => abaLista==='todos' ? true : abaLista==='esperando' ? q.status==='enviado' : q.status===abaLista)
+           .filter(q => !busca || (q.cliNome||'').toLowerCase().includes(busca) || q.numero.toLowerCase().includes(busca));
+  // Aguardando: quem espera há mais tempo primeiro, está mais perto de fechar com outro
+  if(abaLista==='esperando') l = [...l].sort((a,b)=>(a.enviadoEm||'').localeCompare(b.enviadoEm||''));
+  const desc = q => (ajustarBtu(q), q.ars.length) ? q.ars.map((a,i)=>`${a.nome||'Ar '+(i+1)} ${mil(a.btu)}`).join(', ') : (q.itens[0]?.nome || 'Só serviço');
+  if(!l.length){ const v = `<p class="vazio">${L.length? 'Nada aqui.' : 'Nenhum orçamento ainda. Toca em “Novo orçamento” pra começar.'}</p>`; $('tabLista').innerHTML=v; $('cartoes').innerHTML=v; return; }
+  $('tabLista').innerHTML = `<table class="tab-lista"><thead><tr><th style="padding-left:16px">Número</th><th>Cliente</th><th>Aparelhos e serviços</th><th>Status</th><th>Enviado</th><th class="v" style="padding-right:16px">Total</th></tr></thead><tbody>
+    ${l.map(q=>{ const a=acompanhamento(q); return `<tr data-id="${q.id}">
+      <td class="num" style="padding-left:16px">${q.numero}</td>
+      <td class="cort">${esc(q.cliNome||'—')}</td>
+      <td class="cort sub">${esc(desc(q))}</td>
+      <td><span class="badge ${q.status}">${STATUS[q.status]}</span></td>
+      <td class="${a.atrasado?'atraso':'sub'}">${a.quando}${a.atrasado?` · <button class="ligar" data-ligar="${q.id}">ligar</button>`:''}${a.vencida?'<span class="vencida">validade vencida</span>':''}</td>
+      <td class="v" style="padding-right:16px;font-weight:600">${brl2(q.total)}</td></tr>`; }).join('')}
+    </tbody></table>`;
+  $('cartoes').innerHTML = l.map(q=>{ const a=acompanhamento(q); return `<div class="cartao" data-id="${q.id}">
+    <div class="l1"><b>${q.numero}</b><span class="badge ${q.status}">${STATUS[q.status]}</span></div>
+    <div class="l2">${esc(q.cliNome||'—')} <span class="sub">· ${esc(desc(q))}</span></div>
+    <div class="l3"><span class="${a.atrasado?'atraso':'sub'}">${a.quando}${a.atrasado?` · <button class="ligar" data-ligar="${q.id}">ligar</button>`:''}${a.vencida?' · validade vencida':''}</span><b>${brl2(q.total)}</b></div></div>`; }).join('');
+}
+app.addEventListener('click', e=>{
+  if(!document.querySelector('.cab-lista')) return;
+  const ab = e.target.closest('[data-aba]'); if(ab){ abaLista = ab.dataset.aba; document.querySelectorAll('.abas button').forEach(b=>{ b.classList.toggle('on', b===ab); b.setAttribute('aria-pressed', b===ab); }); desenharLista(); return; }
+  const lg = e.target.closest('[data-ligar]'); if(lg){ e.stopPropagation(); const q=L.find(x=>x.id===lg.dataset.ligar); if(!abrirWhats(q.cliFone, msgRetorno(q))) copiar(msgRetorno(q)).then(()=>toast('Sem WhatsApp no orçamento. Mensagem copiada.')); return; }
+  const hg = e.target.closest('[data-higien]'); if(hg){ const q=L.find(x=>x.id===hg.dataset.higien); if(!abrirWhats(q.cliFone, msgHigien(q))) copiar(msgHigien(q)).then(()=>toast('Mensagem copiada')); return; }
+  const lin = e.target.closest('[data-id]'); if(lin) location.hash = '#/orcamento/'+lin.dataset.id;
+});
+app.addEventListener('input', e=>{ if(e.target.id==='busca'){ paginaLista.busca = e.target.value; desenharLista(); } });
+
+// ================================================================ página: editor do orçamento
+const travado = q => q.status==='aceito' || q.status==='recusado';
+function salvarQ(){
+  Q.mexido = true; Q.atualizado = new Date().toISOString();
+  const o = montar(Q); Q.total = o.total; Q.lucro = o.lucro;
+  gravarL();
+  const s = $('salvo'); if(s) s.textContent = 'Salvo neste aparelho';
+}
+function paginaEditor(){
+  const o = montar(Q); Q.total = o.total; Q.lucro = o.lucro;
+  app.innerHTML = `<div class="pg">
+    <div class="cab-ed">
+      <div>
+        <a class="volta" href="#/">← Orçamentos</a>
+        <div class="tit"><h1>${Q.numero}</h1><span class="badge ${Q.status}">${STATUS[Q.status]}</span></div>
+        <div class="salvo" id="salvo">${Q.mexido?'Salvo neste aparelho':''}</div>
+      </div>
+      <div class="acoes" id="acoes"></div>
+    </div>
+    <div id="servico"></div>
+    <div class="grade">
+      <fieldset id="colEsq" ${travado(Q)?'disabled':''}>
+        <section class="card assist">
+          <div class="pergunta">Fala o que o cliente precisa</div>
+          <div id="conversa"></div>
+          <div class="caixa">
+            <textarea id="pedido" rows="2" placeholder="Ex.: sala de 25 m² e quarto de 12, cliente quer o médio, uns 6 metros de cano na sala"></textarea>
+            <button class="mic" id="btnMic" aria-label="Falar" title="Falar">🎤</button>
+            <button class="pri" id="btnPedir">Montar</button>
+          </div>
+          <div class="chips" id="chips">
+            <button>Sala 20 m² e quarto 10 m², modelo médio</button>
+            <button>Só higienização de 3 aparelhos de 12 mil</button>
+            <button>Quantos metros de cano aguenta um 12 mil?</button>
+          </div>
+          <div class="sub" id="iaStatus"></div>
+        </section>
+        <section class="card">
+          <h2>Cliente</h2>
+          <div class="duas campo">
+            <div><label for="cliNome">Nome</label><input id="cliNome" data-q="cliNome" placeholder="Nome do cliente" value="${esc(Q.cliNome)}"></div>
+            <div><label for="cliFone">WhatsApp</label><input id="cliFone" data-q="cliFone" inputmode="tel" placeholder="54 99999-9999" value="${esc(Q.cliFone)}"></div>
+          </div>
+          <div class="campo"><label for="cliDoc">CPF ou CNPJ <span id="cliDocAviso" class="atraso">${esc(DocPix.avisoDoc(Q.cliDoc))}</span></label><input id="cliDoc" data-q="cliDoc" data-doc autocomplete="off" placeholder="Opcional" value="${esc(Q.cliDoc||'')}"></div>
+          <div><label for="cliEnd">Endereço da instalação</label><input id="cliEnd" data-q="cliEnd" placeholder="Rua, número, bairro" value="${esc(Q.cliEnd)}"></div>
+        </section>
+        <section class="card">
+          <h2>Aparelhos e instalação</h2>
+          <div id="ambientes"></div>
+          <button class="add" id="btnAmb">+ Adicionar ar</button>
+        </section>
+        <section class="card">
+          <div class="itens-cab"><h2>Itens</h2>
+            <div style="display:flex;gap:8px"><button class="fantasma" id="btnAvulso">+ Item avulso</button><button id="btnCatalogo">Adicionar serviço</button></div></div>
+          <div id="itens"></div>
+        </section>
+        <section class="card" id="cardOpcoes">
+          <h2>Três opções pro cliente</h2>
+          <div class="trio" id="trio"></div>
+          <label class="chk" style="margin-top:10px"><input type="checkbox" data-q="mandarOpcoes" ${Q.mandarOpcoes?'checked':''}> Mandar as três opções no WhatsApp e no PDF</label>
+        </section>
+      </fieldset>
+      <fieldset id="colDir" ${travado(Q)?'disabled':''}>
+        <section class="card">
+          <h2>Condições</h2>
+          <div class="campo"><label for="pagamento">Pagamento</label><input id="pagamento" data-q="pagamento" list="pagtos" value="${esc(Q.pagamento)}">
+            <datalist id="pagtos">${PAGTO_SUGESTOES().map(p=>`<option value="${esc(p)}">`).join('')}</datalist></div>
+          <div class="duas campo">
+            <div><label for="prazo">Instalação (dias)</label><input id="prazo" data-q="prazo" type="number" min="0" value="${Q.prazo??''}"></div>
+            <div><label for="validadeAte">Validade</label><input id="validadeAte" data-q="validadeAte" type="date" value="${Q.validadeAte||''}"></div>
+          </div>
+          <div class="duas campo">
+            <div><label for="deslocamento">Deslocamento (R$)</label><input id="deslocamento" data-q="deslocamento" data-dinheiro inputmode="decimal" style="text-align:right" value="${dec(Q.deslocamento)}"></div>
+            <div><label for="desconto">Desconto geral (%)</label><input id="desconto" data-q="desconto" type="number" min="0" max="100" step="1" value="${Q.desconto||0}"></div>
+          </div>
+          <div class="campo"><label>Preço do serviço</label><div class="opcoes c3" id="nivel"></div></div>
+          <div><label for="obs">Observações no PDF</label><textarea id="obs" data-q="obs" rows="3" placeholder="Ex.: garantia, o que está incluso, o que fica por conta do cliente.">${esc(Q.obs)}</textarea></div>
+        </section>
+        <section class="card" id="totais"></section>
+        <section class="card" id="cardConsumo"><h2>Conta de luz estimada</h2><div class="mini-k" style="margin-top:0" id="consumoK"></div><p class="sub" style="margin:10px 0 0" id="consumoNota"></p></section>
+        <section class="card"><h2>Teu lucro <span class="sub">(só tu vê)</span></h2><div class="mini-k lucro" style="margin-top:0" id="lucroK"></div>
+          <div style="margin-top:12px"><label for="margemAp">Lucro sobre o aparelho (%)</label><input id="margemAp" data-q="margemAp" type="number" step="1" value="${Q.margemAp||0}"></div></section>
+      </fieldset>
+    </div>
+  </div>`;
+  desenharAcoes(); desenharServico(); renderNivel(); renderArs(); atualizar();
+  iniciarAssistente();
+}
+function desenharAcoes(){
+  const st = Q.status;
+  $('acoes').innerHTML = [
+    `<button data-acao="pdf">PDF</button>`,
+    !travado(Q) ? `<button data-acao="whats">Enviar no WhatsApp</button>` : '',
+    st==='enviado' ? `<button data-acao="recusado">✕ Recusado</button><button class="escuro" data-acao="aceito">✓ Aceito</button>` : '',
+    travado(Q) ? `<button data-acao="reabrir">Reabrir</button>` : '',
+    `<button data-acao="duplicar">Duplicar</button>`,
+    `<button class="fantasma" data-acao="excluir" title="Excluir orçamento" aria-label="Excluir orçamento">🗑</button>`
+  ].join('');
+}
+function mudarStatus(st){
+  const agora = new Date().toISOString();
+  Q.status = st;
+  if(st==='enviado' && !Q.enviadoEm) Q.enviadoEm = agora;
+  if(st==='aceito'){ if(!Q.aceitoEm) Q.aceitoEm = agora; fechar(Q); }
+  salvarQ();
+}
+async function enviarWhats(){
+  const t = textoWhats(Q); await copiar(t);
+  if(Q.status==='rascunho') mudarStatus('enviado'); else salvarQ();
+  toast(abrirWhats(Q.cliFone,t)? 'Abrindo o WhatsApp do cliente' : 'Orçamento copiado. É só colar no WhatsApp.');
+  paginaEditor();
+}
+app.addEventListener('click', e=>{
+  const b = e.target.closest('[data-acao]'); if(!b || !Q || !$('acoes')?.contains(b)) return;
+  const a = b.dataset.acao;
+  if(a==='pdf'){ salvarQ(); location.hash = `#/orcamento/${Q.id}/pdf`; }
+  if(a==='whats') enviarWhats();
+  if(a==='recusado'){ mudarStatus('recusado'); toast('Orçamento recusado'); paginaEditor(); }
+  if(a==='aceito'){ mudarStatus('aceito'); toast('Orçamento aceito, serviço fechado!'); paginaEditor(); }
+  if(a==='reabrir'){ const s = Q.servico;
+    if(Q.status==='aceito' && s && (s.data || s.pagamentos.length) && !confirm('Esse serviço já tem agenda ou recebimento. Reabrir tira ele da lista de Serviços até ser aceito de novo, com os preços de hoje. Reabrir?')) return;
+    delete Q.fechado; Q.status='enviado'; salvarQ(); paginaEditor(); }
+  if(a==='duplicar'){ const c = JSON.parse(JSON.stringify(Q)), n = orcNovo(); delete c.fechado; delete c.servico;
+    Object.assign(c, {id:n.id, numero:n.numero, status:'rascunho', criado:n.criado, atualizado:n.criado, enviadoEm:null, aceitoEm:null, validadeAte:n.validadeAte, mexido:true});
+    const o = montar(c); c.total = o.total; c.lucro = o.lucro; L.unshift(c); gravarL(); location.hash = '#/orcamento/'+c.id; toast('Cópia criada: '+c.numero); }
+  if(a==='excluir'){ if(!confirm(`Excluir o orçamento ${Q.numero}? Não dá pra desfazer, e o número não volta a ser usado.`)) return;
+    L = L.filter(x=>x.id!==Q.id); gravarL(); Q = null; location.hash = '#/'; toast('Orçamento excluído'); }
+});
+$('barPdf').onclick = ()=>{ if(Q){ salvarQ(); location.hash = `#/orcamento/${Q.id}/pdf`; } };
+$('barWhats').onclick = ()=>{ if(Q && !travado(Q)) enviarWhats(); };
+
+// CPF ou CNPJ: avisa enquanto digita e põe a pontuação ao sair do campo
+app.addEventListener('input', e=>{ if(e.target.dataset.doc!==undefined) $(e.target.id+'Aviso').textContent = DocPix.avisoDoc(e.target.value); });
+app.addEventListener('change', e=>{ const el=e.target; if(el.dataset.doc===undefined) return; el.value = DocPix.mascaraDoc(el.value);
+  if(el.dataset.q && Q){ Q[el.dataset.q] = el.value; salvarQ(); } if(el.dataset.cfg){ C[el.dataset.cfg] = el.value; salvarCfg(); } });
+// campos do orçamento (cliente e condições)
+app.addEventListener('input', e=>{
+  const el = e.target, k = el.dataset.q; if(!k || !Q) return;
+  if(el.dataset.dinheiro!==undefined) return; // dinheiro: só ao sair do campo
+  Q[k] = el.type==='checkbox'? el.checked : el.type==='number'? (el.value===''? 0 : +el.value) : el.value;
+  salvarQ(); if(k==='margemAp') renderArs(); atualizar();
+});
+app.addEventListener('change', e=>{
+  const el = e.target; if(!Q || el.dataset.dinheiro===undefined || el.dataset.it) return;
+  const v = lerDinheiro(el.value); if(v!==null) Q[el.dataset.q] = v;
+  el.value = dec(Q[el.dataset.q]); salvarQ(); atualizar();
+});
+
+// aparelhos (um bloco por ar)
+function modelos(a){
+  const l = B.aparelhos.map((m,i)=>[m,i]).filter(([m])=>m.btu===a.btu && (a.tipo==='on_off'? !m.inverter : m.inverter && m.ciclo===(a.tipo==='inverter_frio'?'frio':'quente_frio')));
+  return `<option value="">Usar a linha escolhida (${l.length} modelos)</option>`+l.map(([m,i])=>`<option value="${i}" ${String(a.modelo)===String(i)?'selected':''}>${brl(m.preco)} · ${esc(m.nome)}</option>`).join('');
+}
+function renderArs(){
+  if(!$('ambientes')) return;
+  $('ambientes').innerHTML = Q.ars.length ? Q.ars.map((a,i)=>{
+    const c = carga(a), ind = indicado(c);
+    if(!a.manual && c) a.btu = ind;
+    return `<div class="ar" data-i="${i}">
+      <div class="ar-topo"><input data-k="nome" value="${esc(a.nome)}" placeholder="Ar ${i+1} (ex.: quarto, sala)" aria-label="Nome do cômodo">
+        <button class="x" data-del="${i}" title="Remover este ar" aria-label="Remover este ar">✕</button></div>
+      <div class="ar-grade">
+        <div><div class="pergunta">Cômodo</div>
+          <div class="area"><input data-k="area" type="number" inputmode="decimal" min="0" step="0.5" value="${a.area??''}" placeholder="0" aria-label="Tamanho do cômodo em m²"><span class="sub">m²</span></div></div>
+        <div><div class="pergunta">Potência (BTU)</div>
+          <div class="opcoes c5">${TAM.map(t=>`<button class="op ${t===a.btu?'on':''} ${c&&t===ind?'ind':''}" data-btu="${t}">${mil(t)}</button>`).join('')}</div>
+          ${c&&a.btu<ind?'<div class="aviso">Fraco pra esse cômodo: vai ficar no máximo e não gelar.</div>':''}
+          ${c>30000?'<div class="aviso">Acima de 30 mil: divide em dois aparelhos ou usa piso-teto/cassete.</div>':''}</div>
+      </div>
+      <div class="campo" style="margin-top:12px"><div class="pergunta">Aparelho</div>
+        <div class="opcoes c4">${FAIXAS.map(([k,r])=>{ const e=est(a.btu,a.tipo); const p = k==='cliente'?'só instalação':brl(e[k]*(1+(Q.margemAp||0)/100));
+          return `<button class="op ${a.faixa===k&&(a.modelo===''||k==='cliente')?'on':''}" data-faixa="${k}">${r}<small>${p}</small></button>`; }).join('')}</div>
+        ${a.modelo!==''&&B.aparelhos[a.modelo]?`<div class="sub" style="margin-top:6px">Modelo: ${esc(B.aparelhos[a.modelo].nome)}</div>`:''}</div>
+      <div class="linha"><div>Distância entre as partes<span class="sub">até 3 m já vem na instalação${a.metros>15?' · <b style="color:var(--warn)">confere o máximo no manual e cobra gás extra</b>':''}</span></div>
+        <div class="step"><button data-m="-1" aria-label="Menos">−</button><output>${nf(a.metros)} m</output><button data-m="1" aria-label="Mais">+</button></div></div>
+      <div class="liga">
+        <label class="chk"><input type="checkbox" data-k="suporte" ${a.suporte?'checked':''}> Suporte pra parte de fora</label>
+        <label class="chk"><input type="checkbox" data-k="eletrica" ${a.eletrica?'checked':''}> Tomada/disjuntor novo</label>
+      </div>
+      <details ${a.manual||a.tipo!=='inverter_quente_frio'||a.modelo!==''?'open':''}><summary>Mais opções</summary>
+        <div class="duas campo" style="margin-top:8px">
+          <div><label>Pessoas no cômodo</label><input data-k="pessoas" type="number" min="1" value="${a.pessoas}"></div>
+          <div><label>TV, PC e outros aparelhos</label><input data-k="eletronicos" type="number" min="0" value="${a.eletronicos}"></div>
+        </div>
+        <div class="campo"><label class="chk"><input type="checkbox" data-k="sol" ${a.sol?'checked':''}> Bate sol da tarde / embaixo do telhado</label></div>
+        <div class="campo"><label>Tipo</label><select data-k="tipo">${Object.entries(TIPOS).map(([k,v])=>`<option value="${k}" ${k===a.tipo?'selected':''}>${v}</option>`).join('')}</select></div>
+        <div class="campo"><label>Modelo específico (menor preço da internet)</label><select data-k="modelo">${modelos(a)}</select></div>
+      </details>
+    </div>`;
+  }).join('') : '<p class="sub" style="margin:0">Sem aparelho. Só serviços? Usa “Adicionar serviço” em Itens.</p>';
+}
+const esquecerAp = i => { delete Q.ajustes[`ar${i}-ap`]; };
+function redesenharArs(foco){
+  renderArs(); salvarQ(); atualizar();
+  if(foco){ const el=document.querySelector(`.ar[data-i="${foco.i}"] [data-k="${foco.k}"]`); if(el){ el.focus(); try{ el.setSelectionRange(el.value.length,el.value.length);}catch(e){} } }
+}
+app.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b || !Q) return;
+  if(b.id==='btnAmb'){ Q.ars.push(arNovo()); redesenharArs(); document.querySelector('.ar:last-child [data-k="area"]')?.focus(); return; }
+  const card = b.closest('.ar'); if(!card) return; const i = +card.dataset.i, a = Q.ars[i];
+  if(b.dataset.del!==undefined){ Q.ars.splice(i,1); Object.keys(Q.ajustes).forEach(k=>{ if(k.startsWith('ar')) delete Q.ajustes[k]; }); }
+  else if(b.dataset.btu){ a.btu=+b.dataset.btu; a.manual = a.btu!==indicado(carga(a)) || !carga(a); a.modelo=''; esquecerAp(i); delete Q.ajustes[`ar${i}-inst`]; }
+  else if(b.dataset.faixa){ a.faixa=b.dataset.faixa; a.modelo=''; esquecerAp(i); }
+  else if(b.dataset.m){ a.metros=Math.max(0,a.metros+(+b.dataset.m)); }
+  else return;
+  redesenharArs();
+});
+app.addEventListener('input', e=>{
+  const el = e.target, k = el.dataset.k; if(!k || !Q) return;
+  const card = el.closest('.ar'); if(!card) return; const i = +card.dataset.i, a = Q.ars[i];
+  a[k] = el.type==='checkbox'? el.checked : el.type==='number'? (el.value===''?'':+el.value) : el.value;
+  if(k==='modelo'){ a.modelo = el.value===''?'':+el.value; if(a.modelo!=='') a.faixa='mediana'; }
+  if(['area','pessoas','eletronicos','sol'].includes(k)) a.manual=false;
+  if(['tipo','area','pessoas','eletronicos','sol','modelo'].includes(k)){ if(k!=='modelo') a.modelo=''; esquecerAp(i); }
+  if(k==='nome'){ salvarQ(); atualizar(); return; }
+  redesenharArs(el.type==='number'||el.type==='text'? {i,k} : null);
+});
+
+// itens (tabela no molde do CRM: produto, quantidade, unitário, desconto, total)
+function renderItens(o){
+  if(!$('itens')) return;
+  if(!o.linhas.length){ $('itens').innerHTML = '<p class="vazio" style="padding:24px 0">Adicione um ar acima, um serviço do catálogo ou um item avulso.</p>'; return; }
+  let g='', h='';
+  o.linhas.forEach(l=>{
+    if(l.g!==g){ g=l.g; h+=`<tr class="g"><td colspan="6">${esc(g)}</td></tr>`; }
+    const nome = l.manual && !l.ref
+      ? `<input class="nome" data-it="${l.key}" data-f="nome" value="${esc(l.nome)}" placeholder="Descrição do item avulso" aria-label="Descrição do item">`
+      : `<div class="it-nome">${esc(l.nome)}</div><div class="it-sub">${l.auto?'<span class="auto">vem do aparelho</span>':'serviço do catálogo'}${l.un==='m'?' · por metro':''}${l.mudou?` · <button class="ligar" style="color:var(--acc)" data-reset="${l.key}">voltar ao preço da tabela</button>`:''}</div>`;
+    const qtd = l.auto
+      ? `<span class="it-q" title="Muda no aparelho acima">${nf(l.qtd)}</span>`
+      : `<input data-it="${l.key}" data-f="qtd" type="number" min="0" step="1" value="${l.qtd}" aria-label="Quantidade">`;
+    h += `<tr class="it" data-key="${l.key}">
+      <td class="c-nome">${nome}</td>
+      <td class="w-q"><span class="rot-m">Qtd.</span>${qtd}</td>
+      <td class="w-u"><span class="rot-m">Unitário</span><input data-it="${l.key}" data-f="unit" data-dinheiro inputmode="decimal" value="${dec(l.unit)}" aria-label="Preço unitário"></td>
+      <td class="w-d"><span class="rot-m">Desc. %</span><input data-it="${l.key}" data-f="desc" type="number" min="0" max="100" step="1" value="${l.desc||0}" aria-label="Desconto"></td>
+      <td class="w-t v c-t" data-tot="${l.key}"><span class="rot-m rot-t">Total </span><b>${brl2(linhaTotal(l))}</b></td>
+      <td class="w-x c-x">${l.manual?`<button class="x" data-rm="${l.key}" aria-label="Remover ${esc(l.nome||'item')}">✕</button>`:''}</td></tr>`;
+  });
+  $('itens').innerHTML = `<table class="tab-itens"><thead><tr><th>Item</th><th class="v">Qtd.</th><th class="v">Unitário</th><th class="v">Desc. %</th><th class="v">Total</th><th></th></tr></thead><tbody>${h}</tbody></table>`;
+}
+function mexerItem(key, f, valor){
+  const it = Q.itens.find(x=>x.id===key);
+  if(it){ it[f] = valor; return; }
+  const o = Q.ajustes[key] || (Q.ajustes[key] = {unit:null, desc:0});
+  o[f] = valor;
+}
+app.addEventListener('input', e=>{
+  const el = e.target; if(!el.dataset.it || !Q || el.dataset.dinheiro!==undefined) return;
+  const f = el.dataset.f;
+  mexerItem(el.dataset.it, f, f==='nome'? el.value : (el.value===''? 0 : +el.value));
+  salvarQ();
+  // Atualiza só o total da linha e o lado direito, sem redesenhar o campo em que a pessoa está digitando
+  const o = montar(Q), l = o.linhas.find(x=>x.key===el.dataset.it), td = document.querySelector(`[data-tot="${el.dataset.it}"] b`);
+  if(l && td) td.textContent = brl2(linhaTotal(l));
+  atualizar(true);
+});
+app.addEventListener('change', e=>{
+  const el = e.target; if(!el.dataset.it || !Q || el.dataset.dinheiro===undefined) return;
+  const v = lerDinheiro(el.value);
+  if(v!==null) mexerItem(el.dataset.it, 'unit', v);
+  salvarQ(); atualizar();
+});
+app.addEventListener('click', e=>{
+  if(!Q) return;
+  const rm = e.target.closest('[data-rm]'); if(rm){ Q.itens = Q.itens.filter(x=>x.id!==rm.dataset.rm); salvarQ(); atualizar(); return; }
+  const rs = e.target.closest('[data-reset]'); if(rs){ const o=Q.ajustes[rs.dataset.reset]; if(o) o.unit=null; salvarQ(); atualizar(); return; }
+  if(e.target.closest('#btnAvulso')){ Q.itens.push({id:uid(), ref:null, nome:'', qtd:1, unit:0, desc:0}); salvarQ(); atualizar(); const ins=document.querySelectorAll('#itens input.nome'); ins[ins.length-1]?.focus(); return; }
+  if(e.target.closest('#btnCatalogo')){ abrirCatalogo(); return; }
+});
+
+// catálogo de serviços
+function abrirCatalogo(){ $('catBusca').value=''; desenharCatalogo(); $('catalogo').showModal(); $('catBusca').focus(); }
+function desenharCatalogo(){
+  const b = $('catBusca').value.toLowerCase();
+  $('catLista').innerHTML = CATALOGO.filter(c=>!b||c.nome.toLowerCase().includes(b)).map(c=>`<button class="prod" data-cat="${c.id}"><span>${esc(c.nome)}<span class="sub" style="display:block">por ${c.un==='m'?'metro':c.un}</span></span><b>${brl(mo(Q,c.id))}</b></button>`).join('') || '<p class="sub">Nada com esse nome.</p>';
+}
+$('catBusca').addEventListener('input', desenharCatalogo);
+$('catalogo').addEventListener('click', e=>{
+  if(e.target===$('catalogo') || e.target.closest('[data-fechar]')){ $('catalogo').close(); return; }
+  const b = e.target.closest('[data-cat]'); if(!b) return;
+  // Mesmo serviço de novo soma a quantidade, não cria linha repetida
+  const ja = Q.itens.find(x=>x.ref===b.dataset.cat);
+  if(ja) ja.qtd = (+ja.qtd||0)+1; else Q.itens.push({id:uid(), ref:b.dataset.cat, nome:nomePreco(b.dataset.cat), qtd:1, unit:null, desc:0});
+  salvarQ(); atualizar(); $('catalogo').close(); toast('Serviço adicionado');
+});
+
+// nível de preço do serviço
+function renderNivel(){ $('nivel').innerHTML = NIVEIS.map(([k,r])=>`<button class="op ${Q.nivel===k?'on':''}" data-n="${k}">${r}</button>`).join(''); }
+app.addEventListener('click', e=>{ const b=e.target.closest('[data-n]'); if(!b||!Q) return; Q.nivel=b.dataset.n; renderNivel(); salvarQ(); atualizar(); });
+
+// três opções
+app.addEventListener('click', e=>{ const b=e.target.closest('[data-trio]'); if(!b||!Q) return;
+  Q.ars.forEach((a,i)=>{ if(a.faixa!=='cliente'){ a.faixa=b.dataset.trio; a.modelo=''; esquecerAp(i); } }); redesenharArs(); });
+
+/** Redesenha tudo que depende das contas. Com soDireita, não mexe na tabela de itens (a pessoa está digitando nela). */
+function atualizar(soDireita){
+  if(!Q || !$('totais')) return;
+  const o = montar(Q); Q.total=o.total; Q.lucro=o.lucro;
+  if(!soDireita) renderItens(o);
+  const k = cond(Q), p = parcela(o.total, k), pix = o.total*(1-k.pix/100);
+  $('totais').innerHTML = `
+    <div class="tot-l"><span>Itens</span><span>${brl2(o.bruto)}</span></div>
+    ${o.descontos? `<div class="tot-l"><span>Descontos</span><span>− ${brl2(o.descontos)}</span></div>`:''}
+    <div class="tot-l"><span>Deslocamento</span><span>${o.desloc? brl2(o.desloc) : 'Incluso'}</span></div>
+    <div class="tot-g"><span>Total</span><b>${brl2(o.total)}</b></div>
+    <div class="mini-k"><div><span class="sub">No Pix${k.pix?` (−${nf(k.pix)}%)`:''}</span><b>${brl2(pix)}</b></div>
+      <div><span class="sub">No cartão</span><b>${p.n}x ${brl2(p.valor)}</b><span class="sub">${p.semJuros?'sem juros':'total '+brl(p.total)}</span></div></div>`;
+  const c = consumo(Q);
+  $('cardConsumo').hidden = !Q.ars.length;
+  $('consumoK').innerHTML = `<div><span class="sub">Por mês</span><b>${brl(c.reais)}</b><span class="sub">${nf(Math.round(c.kwh))} kWh</span></div>
+      <div><span class="sub">Economia do inverter</span><b>${brl(c.economiaAno)}/ano</b><span class="sub">contra convencional</span></div>`;
+  $('consumoNota').textContent = `${C.horas} h por dia a ${brl2(C.tarifa)}/kWh, pela referência do Inmetro.`;
+  const pl = o.total? Math.round(o.lucro/o.total*100) : 0;
+  $('lucroK').innerHTML = `<div><span class="sub">Lucro estimado</span><b>${brl(o.lucro)}</b><span class="sub">${pl}% do total</span></div>
+      <div><span class="sub">Custos</span><b style="color:var(--ink)">${brl(o.custo)}</b><span class="sub">aparelho + material</span></div>`;
+  const comAp = temAparelho(Q);
+  $('cardOpcoes').hidden = !comAp;
+  if(comAp){
+    const ars = Q.ars.filter(a=>a.faixa!=='cliente'), atual = ars.every(a=>a.faixa===ars[0].faixa && a.modelo==='') ? ars[0].faixa : '';
+    $('trio').innerHTML = ['p25','mediana','p75'].map(f=>{ const m=montar(Q,f), pp=parcela(m.total);
+      return `<button data-trio="${f}" class="${atual===f?'on':''}"><span class="sub">${NOMES_FAIXA[f]}</span><b>${brl(m.total)}</b><span class="sub">${pp.n}x ${brl(pp.valor)}</span></button>`; }).join('');
+  }
+  $('barTotal').textContent = brl2(o.total);
+  $('barWhats').disabled = travado(Q);
+}
+
+// ================================================================ depois do aceite: agenda, recebimento e ordem de serviço
+const ETAPAS = {agendar:'A agendar', agendado:'Agendado', concluido:'Concluído'};
+const CHECKS_INST = ['Vácuo feito no sistema','Teste de vazamento','Dreno testado com água','Disjuntor e aterramento conferidos','Temperatura de saída conferida'];
+const CHECKS_GERAL = ['Testado com o cliente','Cliente orientado sobre filtro e controle','Local limpo'];
+const checks = q => [...(q.ars.length?CHECKS_INST:[]), ...CHECKS_GERAL];
+function servicoNovo(){ return {data:'', hora:'', tecnico:'', checks:{}, series:{}, forma:'pix', pagamentos:[], concluidoEm:null}; }
+const etapa = q => q.servico.concluidoEm ? 'concluido' : q.servico.data ? 'agendado' : 'agendar';
+/** Congela linhas, total e condições: mudar preço em Ajustes não mexe no que o cliente já aceitou. */
+function fechar(q){
+  delete q.fechado;
+  q.fechado = {o:montar(q), cond:{pix:C.pix||0, parcelas:C.parcelas, juros:C.juros||0}};
+  q.total = q.fechado.o.total; q.lucro = q.fechado.o.lucro;
+  if(!q.servico) q.servico = servicoNovo();
+}
+const combinado = q => { const t = montar(q).total; return q.servico.forma==='pix' ? r2(t*(1-cond(q).pix/100)) : t; };
+const recebido = q => r2(q.servico.pagamentos.reduce((t,p)=>t+p.valor,0));
+const falta = q => q.servico.legado ? 0 : Math.max(0, r2(combinado(q)-recebido(q)));
+const fechados = () => L.filter(q=>q.status==='aceito' && q.servico);
+const garantiaAte = q => maisDias(C.garantia, (q.servico.concluidoEm||hojeISO())+'T12:00:00');
+const diaSemana = iso => new Date(iso+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long'});
+const oi = q => primeiro(q.cliNome) ? `Oi ${primeiro(q.cliNome)}` : 'Oi';
+
+/** Orçamentos aceitos antes desta versão. Os de mais de 30 dias entram como concluídos e sem cobrança pendente. */
+function completarAceitos(){
+  let mudou = false;
+  L.forEach(q=>{ if(q.status!=='aceito' || (q.fechado && q.servico)) return;
+    const novo = !q.servico; fechar(q); mudou = true;
+    if(novo && q.aceitoEm && diasDesde(q.aceitoEm)>30){ q.servico.concluidoEm = q.aceitoEm.slice(0,10); q.servico.legado = true; } });
+  if(mudou) gravarL();
+}
+
+function msgAgenda(q){ const s=q.servico;
+  return [`${oi(q)}, tudo certo? Teu serviço ficou marcado pra ${diaSemana(s.data)}, ${dataBR(s.data)}${s.hora?`, às ${s.hora}`:''}.`,
+    s.tecnico?`Quem vai: ${s.tecnico}.`:'', q.cliEnd?`Endereço: ${q.cliEnd}.`:'', 'Se precisar mudar, é só avisar por aqui.'].filter(Boolean).join('\n'); }
+function msgPix(q, valor, codigo){ return `${oi(q)}, segue o Pix de ${brl2(valor)} do orçamento ${q.numero}. É só copiar o código abaixo e colar no app do banco, em Pix copia e cola:\n\n${codigo}`; }
+function msgConcluido(q){ const f=falta(q);
+  return [`${oi(q)}, serviço concluído! Obrigado pela confiança.`,
+    C.garantia>0?`A garantia do serviço vai até ${dataBR(garantiaAte(q))}.`:'', f>0?`Ficou faltando ${brl2(f)} pra acertar.`:'',
+    C.google?`Se gostou, deixa uma avaliação pra gente no Google, ajuda muito:\n${C.google}`:''].filter(Boolean).join('\n'); }
+function mandar(q, t){ if(!abrirWhats(q.cliFone, t)) copiar(t).then(()=>toast('Sem WhatsApp no orçamento. Mensagem copiada.')); }
+
+let pixAberto = null;   // {id, valor, codigo} do Pix na tela
+function desenharServico(){
+  const el = $('servico'); if(!el) return;
+  if(Q.status!=='aceito' || !Q.servico){ el.innerHTML=''; return; }
+  const s=Q.servico, et=etapa(Q), f=falta(Q), feito=et==='concluido';
+  const px = pixAberto && pixAberto.id===Q.id ? pixAberto : null;
+  el.innerHTML = `<div class="srv-grade">
+    <section class="card">
+      <div class="itens-cab"><h2>Serviço</h2><span class="badge et-${et}">${ETAPAS[et]}</span></div>
+      <div class="tres campo">
+        <div><label for="sData">Dia</label><input id="sData" type="date" data-s="data" value="${esc(s.data)}" ${feito?'disabled':''}></div>
+        <div><label for="sHora">Hora</label><input id="sHora" type="time" data-s="hora" value="${esc(s.hora)}" ${feito?'disabled':''}></div>
+        <div><label for="sTec">Quem vai</label><input id="sTec" data-s="tecnico" value="${esc(s.tecnico)}" placeholder="Técnico" ${feito?'disabled':''}></div>
+      </div>
+      ${Q.ars.length?`<div class="campo"><div class="pergunta">Número de série</div>${Q.ars.map((a,i)=>`<input data-serie="${i}" style="margin-bottom:6px" value="${esc(s.series[i]||'')}" placeholder="${esc(a.nome||'Ar '+(i+1))} ${mil(a.btu)}" aria-label="Número de série, ${esc(a.nome||'Ar '+(i+1))}">`).join('')}</div>`:''}
+      <div class="pergunta">Conferência</div>
+      <div class="checks">${checks(Q).map(c=>`<label class="chk"><input type="checkbox" data-check="${esc(c)}" ${s.checks[c]?'checked':''} ${feito?'disabled':''}> ${esc(c)}</label>`).join('')}</div>
+      ${feito?`<p class="sub">Concluído em ${dataBR(s.concluidoEm)}${C.garantia>0?` · garantia até ${dataBR(garantiaAte(Q))}`:''}</p>`:''}
+      <div class="acoes" style="margin-top:14px">
+        <button data-sv="os">Ordem de serviço</button>
+        ${feito?`<button data-sv="avisarFim">Avisar o cliente</button><button class="fantasma" data-sv="voltar">Desfazer conclusão</button>`
+          :`<button data-sv="agenda" ${s.data?'':'disabled'}>Avisar o dia</button><button class="escuro" data-sv="concluir">✓ Concluir</button>`}
+      </div>
+    </section>
+    <section class="card">
+      <h2>Recebimento</h2>
+      <div class="opcoes c2 campo"><button class="op ${s.forma==='pix'?'on':''}" data-forma="pix">Pix<small>${brl2(montar(Q).total*(1-cond(Q).pix/100))}</small></button>
+        <button class="op ${s.forma!=='pix'?'on':''}" data-forma="cheio">Cartão ou dinheiro<small>${brl2(montar(Q).total)}</small></button></div>
+      ${s.pagamentos.map(p=>`<div class="tot-l"><span>${dataBR(p.data)} · ${esc(p.forma)}</span><span>${brl2(p.valor)} <button class="ligar" data-rmpg="${p.id}" aria-label="Remover recebimento de ${brl2(p.valor)}">tirar</button></span></div>`).join('')}
+      <div class="tot-l"><span>Recebido</span><span>${brl2(recebido(Q))}</span></div>
+      <div class="tot-g" style="margin-top:4px"><span>Falta</span><b>${brl2(f)}</b></div>
+      ${f>0?`<div style="margin-top:12px"><label for="cobrar">Valor agora (R$)</label>
+        <div class="caixa"><input id="cobrar" inputmode="decimal" style="text-align:right" value="${dec(px?px.valor:f)}"><button data-sv="metade">Metade</button></div></div>
+        <div class="acoes" style="margin-top:10px"><button data-sv="pix">Gerar Pix</button><button class="pri" data-sv="receber">Marcar recebido</button></div>`
+        :`<p class="sub" style="margin-bottom:0">${s.legado?'Aceito antes do controle de recebimento.':'Tudo recebido.'}</p>`}
+      ${px&&f>0?`<div class="pix"><div class="qr">${qrSvg(px.codigo)}</div><div><b>${brl2(px.valor)}</b><p class="sub">Confere o nome no app do banco antes de pagar.</p>
+        <div class="acoes"><button data-sv="copiaPix">Copiar código</button><button data-sv="mandaPix">Mandar no WhatsApp</button></div></div></div>`:''}
+    </section></div>`;
+}
+function qrSvg(t){ const qr = qrcode(0,'M'); qr.addData(t); qr.make(); return qr.createSvgTag({cellSize:4, margin:16, scalable:true}); }
+function valorDigitado(){
+  const v = lerDinheiro($('cobrar').value);
+  if(!v){ toast('Digita um valor maior que zero'); return null; }
+  if(v > falta(Q)){ toast(`Passa do que falta: ${brl2(falta(Q))}`); return null; }
+  return v;
+}
+const salvarServico = () => { salvarQ(); desenharServico(); };
+app.addEventListener('click', e=>{
+  if(!Q || !$('servico')?.contains(e.target)) return;
+  const s = Q.servico, fm = e.target.closest('[data-forma]'), rm = e.target.closest('[data-rmpg]'), b = e.target.closest('[data-sv]');
+  if(fm){ s.forma = fm.dataset.forma; pixAberto = null; salvarServico(); return; }
+  if(rm){ if(confirm('Tirar esse recebimento?')){ s.pagamentos = s.pagamentos.filter(p=>p.id!==rm.dataset.rmpg); pixAberto = null; salvarServico(); } return; }
+  if(!b) return;
+  const a = b.dataset.sv;
+  if(a==='os') location.hash = `#/orcamento/${Q.id}/os`;
+  if(a==='agenda') mandar(Q, msgAgenda(Q));
+  if(a==='avisarFim') mandar(Q, msgConcluido(Q));
+  if(a==='concluir'){
+    const n = checks(Q).filter(c=>!s.checks[c]).length;
+    if(n && !confirm(`${n===1?'Falta 1 item':`Faltam ${n} itens`} da conferência. Concluir mesmo assim?`)) return;
+    s.concluidoEm = hojeISO(); salvarServico(); toast('Serviço concluído'); }
+  if(a==='voltar'){ s.concluidoEm = null; salvarServico(); }
+  if(a==='metade') $('cobrar').value = dec(Math.min(falta(Q), r2(combinado(Q)/2)));
+  if(a==='receber'){ const v = valorDigitado(); if(v===null) return;
+    s.pagamentos.push({id:uid(), valor:v, data:hojeISO(), forma: s.forma==='pix'?'Pix':'Cartão ou dinheiro'}); pixAberto = null; salvarServico(); toast('Recebimento anotado'); }
+  if(a==='pix'){ const v = valorDigitado(); if(v===null) return;
+    try{ pixAberto = {id:Q.id, valor:v, codigo:DocPix.pixCopiaECola({tipo:C.pixTipo, chave:C.pixChave, nome:C.nome, cidade:C.cidade, valor:v, id:Q.numero})}; desenharServico(); }
+    catch(err){ toast(err.message); } }
+  if(a==='copiaPix') copiar(pixAberto.codigo).then(()=>toast('Código Pix copiado'));
+  if(a==='mandaPix') mandar(Q, msgPix(Q, pixAberto.valor, pixAberto.codigo));
+});
+app.addEventListener('change', e=>{
+  const el = e.target; if(!Q || !Q.servico || !$('servico')?.contains(el)) return;
+  const s = Q.servico;
+  if(el.dataset.s){ s[el.dataset.s] = el.value; salvarQ(); if(el.dataset.s==='data') desenharServico(); }
+  if(el.dataset.serie!==undefined){ s.series[el.dataset.serie] = el.value.trim(); salvarQ(); }
+  if(el.dataset.check){ s.checks[el.dataset.check] = el.checked; salvarQ(); }
+});
+
+// ================================================================ página: serviços fechados
+let abaServ = 'fazer';
+const ABAS_SERV = [['fazer','A fazer'],['receber','A receber'],['concluido','Concluídos']];
+function paginaServicos(){
+  const l = fechados(), de = k => l.filter(q=>etapa(q)===k), devendo = l.filter(q=>falta(q)>0), hoje = hojeISO();
+  const mes = l.flatMap(q=>q.servico.pagamentos).filter(p=>p.data.slice(0,7)===hoje.slice(0,7)).reduce((t,p)=>t+p.valor,0);
+  const prox = de('agendado').filter(q=>q.servico.data>=hoje).sort(porDia)[0];
+  app.innerHTML = `<div class="pg">
+    <div class="cab-lista"><div><h1>Serviços</h1><div class="sub">O que foi aceito: marcar, fazer e receber.</div></div></div>
+    <div class="kpis">
+      <div class="kpi"><span class="rot">A agendar</span><b>${de('agendar').length}</b><span class="sub">sem dia marcado</span></div>
+      <div class="kpi"><span class="rot">Agendados</span><b>${de('agendado').length}</b><span class="sub">${prox?`próximo ${dataBR(prox.servico.data)}`:'nenhum pela frente'}</span></div>
+      <div class="kpi"><span class="rot">A receber</span><b>${brl(devendo.reduce((t,q)=>t+falta(q),0))}</b><span class="sub">${devendo.length} ${devendo.length===1?'cliente':'clientes'}</span></div>
+      <div class="kpi"><span class="rot">Recebido no mês</span><b>${brl(mes)}</b><span class="sub">anotado aqui</span></div>
+    </div>
+    <div class="abas">${ABAS_SERV.map(([k,r])=>`<button data-abaserv="${k}" class="${abaServ===k?'on':''}" aria-pressed="${abaServ===k}">${r}</button>`).join('')}</div>
+    <div id="listaServ"></div></div>`;
+  desenharServicos();
+}
+const porDia = (a,b) => ((a.servico.data||'9999')+a.servico.hora).localeCompare((b.servico.data||'9999')+b.servico.hora);
+function desenharServicos(){
+  const hoje = hojeISO();
+  const l = fechados().filter(q=> abaServ==='receber' ? falta(q)>0 : abaServ==='concluido' ? etapa(q)==='concluido' : etapa(q)!=='concluido')
+    .sort(abaServ==='concluido' ? (a,b)=>b.servico.concluidoEm.localeCompare(a.servico.concluidoEm) : porDia);
+  $('listaServ').innerHTML = l.length ? l.map(q=>{ const s=q.servico, et=etapa(q), f=falta(q), atras=et==='agendado' && s.data<hoje;
+    const quando = et==='concluido' ? `feito em ${dataBR(s.concluidoEm)}` : s.data ? `${s.data===hoje?'hoje':dataBR(s.data)}${s.hora?` às ${s.hora}`:''}${atras?' · passou do dia':''}` : 'sem dia marcado';
+    return `<a class="cartao" href="#/orcamento/${q.id}" style="text-decoration:none">
+      <div class="l1"><b>${esc(q.cliNome||'Sem nome')}</b><span class="badge et-${et}">${ETAPAS[et]}</span></div>
+      <div class="l2 sub">${q.numero}${q.cliEnd?` · ${esc(q.cliEnd)}`:''}</div>
+      <div class="l3"><span class="${atras?'atraso':'sub'}">${quando}${s.tecnico?` · ${esc(s.tecnico)}`:''}</span><b>${f>0?`falta ${brl2(f)}`:s.legado?'':'recebido'}</b></div></a>`; }).join('')
+    : `<p class="vazio">${fechados().length?'Nada aqui.':'Quando um orçamento for aceito, ele aparece aqui.'}</p>`;
+}
+app.addEventListener('click', e=>{ const b=e.target.closest('[data-abaserv]'); if(b){ abaServ=b.dataset.abaserv; paginaServicos(); } });
+
+// ================================================================ página: ordem de serviço (folha A4, sem preços)
+function paginaOS(){
+  const q=Q, s=q.servico, o=montar(q), f=falta(q);
+  document.title = `OS ${q.numero}${q.cliNome?' — '+q.cliNome:''}`;
+  app.innerHTML = `<div class="folha-fundo">
+    <div class="folha-bar"><button id="pdfVolta">← Voltar ao orçamento</button><button class="pri" onclick="window.print()">Salvar como PDF</button></div>
+    <article class="folha">
+      <header class="f-cab"><div>${cabEmpresa()}</div>
+        <div class="f-num"><p class="f-rot">Ordem de serviço</p><p class="n">${q.numero}</p>
+          <span class="f-val">${s.concluidoEm?`Concluído em ${dataBR(s.concluidoEm)}`:s.data?`${dataBR(s.data)}${s.hora?` às ${esc(s.hora)}`:''}`:'Dia a marcar'}</span></div></header>
+      <section class="f-partes">
+        <div><p class="f-rot">Cliente</p>${dadosCliente(q)}</div>
+        <div><p class="f-rot">Local do serviço</p><p>${esc(q.cliEnd||'—')}</p>${s.tecnico?`<p class="f-rot" style="margin-top:10px">Técnico</p><p>${esc(s.tecnico)}</p>`:''}</div>
+      </section>
+      ${q.ars.length?`<table><thead><tr><th>Ar</th><th>Potência</th><th>Tipo</th><th class="r">Tubulação</th><th>Número de série</th></tr></thead><tbody>${q.ars.map((a,i)=>`<tr><td style="font-weight:600">${esc(a.nome||'Ar '+(i+1))}</td><td>${mil(a.btu)} BTU</td><td>${esc(TIPOS[a.tipo].replace(' (mais barato)',''))}</td><td class="r">${nf(a.metros)} m</td><td>${esc(s.series[i]||'')}</td></tr>`).join('')}</tbody></table>`:''}
+      <table><thead><tr><th>O que fazer</th><th class="r">Qtd.</th></tr></thead><tbody>${o.linhas.map(l=>`<tr><td><div style="font-weight:600">${esc(l.nome||'Item')}</div><div class="f-it-sub">${esc(l.g)}</div></td><td class="r">${nf(l.qtd)} ${l.un==='m'?'m':''}</td></tr>`).join('')}</tbody></table>
+      <section class="f-baixo"><div class="f-cond"><div><p class="f-rot">Conferência</p>${checks(q).map(c=>`<p>${s.checks[c]?'☑':'☐'} ${esc(c)}</p>`).join('')}</div></div>
+        <div class="f-cond">${f>0?`<div><p class="f-rot">Receber do cliente</p><p style="font-weight:700;font-size:13pt">${brl2(f)}</p></div>`:''}
+          ${C.garantia>0?`<div><p class="f-rot">Garantia do serviço</p><p>${s.concluidoEm?`Até ${dataBR(garantiaAte(q))}`:`${C.garantia} dias a partir da conclusão`}</p></div>`:''}</div></section>
+      <div class="f-assin"><div>${esc(s.tecnico||C.nome||'Técnico')}</div><div>${esc(q.cliNome||'Cliente')}</div></div>
+    </article></div>`;
+  $('pdfVolta').onclick = ()=>{ location.hash = '#/orcamento/'+q.id; };
+}
+
+// ================================================================ página: PDF (folha A4)
+function cabEmpresa(){
+  const linhas = [C.doc && DocPix.tipoDoc(C.doc)+' '+C.doc, C.cidade, C.fone].filter(Boolean);
+  return `${C.logo?`<img class="f-logo" src="${C.logo}" alt="${esc(C.nome)}">${C.nome?`<div style="font-weight:700;margin-top:6px">${esc(C.nome)}</div>`:''}`:`<div class="f-emp">${esc(C.nome||'Orçamento de ar-condicionado')}</div>`}
+          <div class="f-linhas" style="margin-top:6px">${linhas.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`;
+}
+const dadosCliente = q => `<p style="font-weight:700">${esc(q.cliNome||'—')}</p>${q.cliDoc?`<p>${DocPix.tipoDoc(q.cliDoc)} ${esc(q.cliDoc)}</p>`:''}${q.cliFone?`<p>${esc(q.cliFone)}</p>`:''}`;
+function paginaPdf(){
+  const q = Q, o = montar(q), k = cond(q), p = parcela(o.total, k), c = consumo(q);
+  document.title = `${q.numero}${q.cliNome?' — '+q.cliNome:''}`;
+  let g='', n=0, rows='';
+  o.linhas.forEach(l=>{ n++; rows += `<tr><td class="cinza">${n}</td><td><div style="font-weight:600">${esc(l.nome||'Item')}</div><div class="f-it-sub">${esc(l.g)}${l.un==='m'?' · por metro':''}</div></td>
+    <td class="r">${nf(l.qtd)}</td><td class="r">${brl2(l.unit)}</td><td class="r">${l.desc?nf(l.desc)+'%':'—'}</td><td class="r" style="font-weight:600">${brl2(linhaTotal(l))}</td></tr>`; });
+  const opcoes = q.mandarOpcoes && !q.fechado && temAparelho(q) ? `<div class="f-opc"><p class="f-rot">Opções de aparelho</p><table><thead><tr><th>Linha</th><th class="r">Total</th><th class="r">No Pix</th><th class="r">No cartão</th></tr></thead><tbody>
+    ${['p25','mediana','p75'].map(f=>{ const m=montar(q,f), pp=parcela(m.total); return `<tr><td>${NOMES_FAIXA[f]}</td><td class="r">${brl2(m.total)}</td><td class="r">${brl2(m.total*(1-(C.pix||0)/100))}</td><td class="r">${pp.n}x ${brl2(pp.valor)}</td></tr>`; }).join('')}</tbody></table></div>` : '';
+  app.innerHTML = `<div class="folha-fundo">
+    <div class="folha-bar"><button id="pdfVolta">← Voltar ao orçamento</button><button class="pri" onclick="window.print()">Salvar como PDF</button></div>
+    <article class="folha">
+      <header class="f-cab">
+        <div>${cabEmpresa()}</div>
+        <div class="f-num"><p class="f-rot">Orçamento</p><p class="n">${q.numero}</p><p class="cinza" style="margin:0;font-size:8.5pt">Emitido em ${dataBR(q.criado)}</p>
+          ${q.validadeAte?`<span class="f-val">Válido até ${dataBR(q.validadeAte)}</span>`:''}</div>
+      </header>
+      <section class="f-partes">
+        <div><p class="f-rot">Cliente</p>${dadosCliente(q)}</div>
+        <div><p class="f-rot">Local da instalação</p><p>${esc(q.cliEnd||'—')}</p></div>
+      </section>
+      <table><thead><tr><th style="width:26px">#</th><th>Item</th><th class="r">Qtd.</th><th class="r">Unitário</th><th class="r">Desc.</th><th class="r">Total</th></tr></thead><tbody>${rows||'<tr><td colspan="6" class="cinza">Sem itens.</td></tr>'}</tbody></table>
+      <section class="f-baixo">
+        <div class="f-cond">
+          <div><p class="f-rot">Pagamento</p><p>${esc(q.pagamento||'A combinar')}
+Pix: ${brl2(o.total*(1-k.pix/100))}${k.pix?` (${nf(k.pix)}% de desconto)`:''} · Cartão: ${p.n}x de ${brl2(p.valor)}${p.semJuros?' sem juros':''}</p></div>
+          <div><p class="f-rot">Instalação</p><p>${q.prazo?`Em até ${q.prazo} dias após a aprovação`:'A combinar'}</p></div>
+          ${q.ars.length?`<div><p class="f-rot">Consumo estimado</p><p>Cerca de ${nf(Math.round(c.kwh))} kWh e ${brl(c.reais)} por mês com ${C.horas} h de uso por dia${c.economiaAno?`; o inverter economiza cerca de ${brl(c.economiaAno)} por ano contra o convencional`:''}.</p></div>`:''}
+          ${q.obs?`<div><p class="f-rot">Observações</p><p>${esc(q.obs)}</p></div>`:''}
+        </div>
+        <div>
+          <div class="f-tl"><span>Itens</span><span>${brl2(o.bruto)}</span></div>
+          ${o.descontos?`<div class="f-tl"><span>Descontos</span><span>− ${brl2(o.descontos)}</span></div>`:''}
+          <div class="f-tl"><span>Deslocamento</span><span>${o.desloc?brl2(o.desloc):'—'}</span></div>
+          <div class="f-tot"><span>Total</span><b>${brl2(o.total)}</b></div>
+        </div>
+      </section>
+      ${opcoes}
+      <div class="f-assin"><div>${esc(C.nome||'Empresa')}</div><div>${esc(q.cliNome||'Cliente')}</div></div>
+      <footer class="f-rod">Instalação com vácuo, teste de estanqueidade e isolamento térmico. Preço do aparelho sujeito à disponibilidade do modelo na data da compra.</footer>
+    </article></div>`;
+  $('pdfVolta').onclick = ()=>{ location.hash = '#/orcamento/'+q.id; };
+}
+window.addEventListener('afterprint', ()=>{ document.title = 'Orçamentos de Ar'; });
+
+// ================================================================ página: ajustes
+function paginaAjustes(){
+  app.innerHTML = `<div class="pg aju">
+    <h1 style="margin-bottom:20px">Ajustes</h1>
+    <section class="card">
+      <h2>Tua empresa</h2>
+      <div class="duas campo">
+        <div><label for="cfgNome">Nome</label><input id="cfgNome" data-cfg="nome"></div>
+        <div><label for="cfgFone">WhatsApp</label><input id="cfgFone" data-cfg="fone" inputmode="tel"></div>
+      </div>
+      <div class="duas campo">
+        <div><label for="cfgDoc">CNPJ ou CPF <span id="cfgDocAviso" class="atraso">${esc(DocPix.avisoDoc(C.doc))}</span></label><input id="cfgDoc" data-cfg="doc" data-doc></div>
+        <div><label for="cfgCidade">Cidade</label><input id="cfgCidade" data-cfg="cidade"></div>
+      </div>
+      <div class="campo"><label for="cfgLogo">Logo (aparece no topo e no PDF)</label><input id="cfgLogo" type="file" accept="image/*"><img id="logoPrev" class="logo-prev" alt="" hidden></div>
+    </section>
+    <section class="card">
+      <h2>Pagamento e padrões</h2>
+      <div class="duas"><div><label for="cfgPixTipo">Tipo da chave Pix</label><select id="cfgPixTipo" data-cfg="pixTipo">${Object.entries(DocPix.TIPOS_CHAVE).map(([v,r])=>`<option value="${v}">${r}</option>`).join('')}</select></div>
+        <div><label for="cfgPix">Chave Pix</label><input id="cfgPix" data-cfg="pixChave" autocomplete="off"></div></div>
+      <p class="sub campo" id="pixStatus" style="margin-top:6px"></p>
+      <div class="duas campo">
+        <div><label>Desconto no Pix (%)</label><input type="number" min="0" step="0.5" data-cfg="pix"></div>
+        <div><label>Parcelas no cartão</label><input type="number" min="1" max="24" data-cfg="parcelas"></div>
+      </div>
+      <div class="duas campo">
+        <div><label>Juros do cartão (% ao mês, 0 = sem juros)</label><input type="number" min="0" step="0.1" data-cfg="juros"></div>
+        <div><label>Validade do orçamento (dias)</label><input type="number" min="1" data-cfg="validade"></div>
+      </div>
+      <div class="duas campo">
+        <div><label>Prazo de instalação (dias)</label><input type="number" min="0" data-cfg="prazo"></div>
+        <div><label>Lembrar de ligar depois de (dias)</label><input type="number" min="1" data-cfg="seguir"></div>
+      </div>
+      <div class="duas campo">
+        <div><label for="cfgGar">Garantia do serviço (dias)</label><input id="cfgGar" type="number" min="0" data-cfg="garantia"></div>
+        <div><label for="cfgGoogle">Link de avaliação no Google</label><input id="cfgGoogle" type="url" data-cfg="google" placeholder="Opcional"></div>
+      </div>
+      <div class="campo"><label>Garantia e observações padrão</label><textarea rows="2" data-cfg="obs"></textarea></div>
+      <div class="duas">
+        <div><label>Tarifa de luz (R$/kWh)</label><input type="number" min="0" step="0.01" data-cfg="tarifa"></div>
+        <div><label>Horas de uso por dia</label><input type="number" min="1" max="24" data-cfg="horas"></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Meus preços de serviço</h2>
+      <p class="sub">Começam no valor normal do mercado. Troca pelo que tu cobra.</p>
+      <div class="opcoes c3 campo" id="preencher">
+        <button data-p="min">Usar mínimo</button><button data-p="tipico">Usar normal</button><button data-p="max">Usar máximo</button>
+      </div>
+      <div id="tabPrecos"></div>
+    </section>
+    <section class="card"><details><summary>Custos de material (pro cálculo do lucro)</summary><div id="tabCustos" style="margin-top:6px"></div></details></section>
+    <section class="card">
+      <h2>Base de preços dos aparelhos</h2>
+      <div id="estat" class="rolar"></div>
+      <details><summary>De onde vêm os preços</summary><div class="fontes" id="fontes"></div></details>
+    </section>
+    <section class="card">
+      <h2>Assistente de IA</h2>
+      <p class="sub">O assistente usa o Gemini do Google, de graça. Cria tua chave em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--acc)">aistudio.google.com/apikey</a> e cola aqui. Ela fica só neste aparelho e não vai na cópia de segurança.</p>
+      <div class="duas"><input id="chaveGemini" type="password" autocomplete="off" placeholder="Cola a chave aqui"><button id="btnChave">Salvar chave</button></div>
+      <p class="sub" id="chaveStatus" style="margin-bottom:0"></p>
+    </section>
+    <section class="card">
+      <h2>Cópia de segurança</h2>
+      <p class="sub">Tudo fica salvo neste navegador. Baixa uma cópia de vez em quando.</p>
+      <div class="duas"><button id="btnExport">Baixar cópia</button><button id="btnImport">Restaurar cópia</button></div>
+      <input type="file" id="arqImport" accept="application/json" hidden>
+    </section>
+  </div>`;
+  document.querySelectorAll('[data-cfg]').forEach(el=>{ el.value = C[el.dataset.cfg] ?? ''; });
+  $('logoPrev').hidden = !C.logo; if(C.logo) $('logoPrev').src = C.logo;
+  statusPix(); desenharPrecos();
+  $('tabCustos').innerHTML = Object.keys(CUSTOS_PADRAO).map(k=>`<div class="preco"><div>${CUSTOS_NOMES[k]}</div><input type="number" min="0" step="5" data-custo="${k}" value="${C.custos[k]}"></div>`).join('');
+  let h='<table class="mini"><tbody><tr><th>BTU</th><th class="v">Ofertas</th><th class="v">Econômico</th><th class="v">Médio</th><th class="v">Top</th></tr>';
+  TAM.forEach(t=>{ const e=B.estatisticas[t].todos; if(e) h+=`<tr><td>${mil(t)}</td><td class="v">${e.n}</td><td class="v">${brl(e.p25)}</td><td class="v">${brl(e.mediana)}</td><td class="v">${brl(e.p75)}</td></tr>`; });
+  $('estat').innerHTML = h+'</tbody></table>';
+  const fs=new Set(); [B.servicos.instalacao,...B.servicos.extras,...servs].forEach(x=>(x.fontes||[]).forEach(f=>fs.add(f)));
+  $('fontes').innerHTML = `<p class="sub">Aparelhos: ${B.aparelhos.length} ofertas reais (Zoom, menor preço entre lojas) em ${dataBR(B.coletado_em)}. Econômico, médio e top são os preços de 25%, 50% e 75% do mercado.</p><p class="sub">${esc(B.servicos.observacao)}</p>`+[...fs].map(f=>`<a href="${esc(f)}" target="_blank" rel="noopener">${esc(f)}</a>`).join('');
+  statusChave();
+}
+function statusPix(){
+  const el = $('pixStatus'); if(!el) return; let t = 'Com a chave, o app gera o Pix com valor e QR nos serviços aceitos.', ruim = false;
+  if(C.pixChave) try{ DocPix.chavePix(C.pixTipo, C.pixChave); t = 'Chave no formato certo. Confere se é a tua mesmo: o app não consulta o banco.'; }catch(e){ t = e.message; ruim = true; }
+  el.textContent = t; el.classList.toggle('atraso', ruim);
+}
+function desenharPrecos(){
+  $('tabPrecos').innerHTML = PRECO_IDS.map(id=>`<div class="preco"><div>${esc(nomePreco(id))}${id.startsWith('metro')?' (por metro)':''}<small>mercado ${brl(precoMercado(id,'min'))} a ${brl(precoMercado(id,'max'))}</small></div>
+    <input type="number" min="0" step="10" data-preco="${id}" value="${C.precos[id]}"></div>`).join('');
+}
+app.addEventListener('input', e=>{
+  const el = e.target;
+  if(el.dataset.cfg){ C[el.dataset.cfg] = el.type==='number'? +el.value : el.value; salvarCfg(); if(el.dataset.cfg==='nome') marca(); if(el.dataset.cfg.startsWith('pix')) statusPix(); }
+  if(el.dataset.preco){ C.precos[el.dataset.preco] = +el.value; salvarCfg(); }
+  if(el.dataset.custo){ C.custos[el.dataset.custo] = +el.value; salvarCfg(); }
+});
+app.addEventListener('click', e=>{
+  const p = e.target.closest('#preencher [data-p]'); if(p){ PRECO_IDS.forEach(id=>C.precos[id]=precoMercado(id,p.dataset.p)); salvarCfg(); desenharPrecos(); toast('Preços atualizados'); return; }
+  if(e.target.id==='btnChave'){ const v=$('chaveGemini').value.trim();
+    try{ if(v) localStorage.setItem('orcar-gemini', v); else if(lerChave() && confirm('Apagar a chave deste aparelho?')) localStorage.removeItem('orcar-gemini'); }
+    catch(x){ toast('Não deu pra salvar neste navegador'); }
+    statusChave(); if(v) toast('Chave salva'); return; }
+  if(e.target.id==='btnExport'){
+    const blob = new Blob([JSON.stringify({versao:2, config:C, orcamentos:L, seq:ler('orcar-seq',{})},null,1)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`orcamentos-ar-${hojeISO()}.json`; a.click(); URL.revokeObjectURL(a.href); return; }
+  if(e.target.id==='btnImport'){ $('arqImport').click(); return; }
+});
+app.addEventListener('change', e=>{
+  if(e.target.id==='cfgLogo'){
+    const f=e.target.files[0]; if(!f) return;
+    const img=new Image(), rd=new FileReader();
+    rd.onload=()=>{ img.onload=()=>{ const s=Math.min(1, 240/img.height), cv=document.createElement('canvas'); cv.width=img.width*s; cv.height=img.height*s;
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); C.logo=cv.toDataURL('image/png'); salvarCfg(); marca(); $('logoPrev').src=C.logo; $('logoPrev').hidden=false; toast('Logo salva'); }; img.src=rd.result; };
+    rd.readAsDataURL(f);
+  }
+  if(e.target.id==='arqImport'){
+    const f=e.target.files[0]; if(!f) return; const rd=new FileReader();
+    rd.onload=()=>{ try{ const d=JSON.parse(rd.result); if(!d.config) throw 0;
+        const qs = Array.isArray(d.orcamentos) ? d.orcamentos : null;
+        if(!qs && !Array.isArray(d.clientes)) throw 0;
+        if(!confirm(`Restaurar ${(qs||d.clientes).length} orçamentos e os ajustes? O que está aqui agora será substituído.`)) return;
+        C=Object.assign(cfgPadrao(), d.config); salvarCfg();
+        if(qs){ L=qs; completarAceitos(); gravarL(); if(d.seq) gravar('orcar-seq', d.seq); }
+        else { gravar('orcar-clientes', d.clientes); localStorage.removeItem('orcar-orcamentos'); location.reload(); return; }
+        marca(); paginaAjustes(); toast('Cópia restaurada'); }
+      catch(x){ toast('Arquivo inválido'); } };
+    rd.readAsText(f); e.target.value='';
+  }
+});
+$('btnTema').onclick = ()=>{ const d=document.documentElement, escuro = d.dataset.theme? d.dataset.theme==='dark' : !matchMedia('(prefers-color-scheme: light)').matches;
+  d.dataset.theme = escuro?'light':'dark'; gravar('orcar-tema', d.dataset.theme); };
+{ const t=ler('orcar-tema',null); if(t) document.documentElement.dataset.theme=t; }
+
+// ================================================================ assistente de IA
+function estadoParaIA(){
+  const validade = Math.max(1, Q.validadeAte ? -diasDesde(Q.validadeAte) : C.validade);
+  return {cliNome:Q.cliNome, nivel:Q.nivel, desconto:Q.desconto||0, margemAp:Q.margemAp||0, pagto:Q.pagamento||pagtoPadrao(), validade, obs:Q.obs,
+    ars:Q.ars.map((a,i)=>({nome:a.nome||`Ar ${i+1}`, area:a.area===''?null:a.area, btu:a.manual?a.btu:0, tipo:a.tipo, faixa:a.faixa,
+      metros:a.metros, suporte:a.suporte, eletrica:a.eletrica, sol:a.sol, pessoas:a.pessoas, eletronicos:a.eletronicos})),
+    serv:Q.itens.filter(i=>i.ref && servs.some(s=>s.id===i.ref)).map(i=>({id:i.ref, qtd:+i.qtd||0})),
+    itens:montar(Q).linhas.filter(l=>l.manual && !(l.ref && servs.some(s=>s.id===l.ref)) && l.nome).map(l=>({nome:l.nome, valor:linhaTotal(l)}))};
+}
+function aplicarIA(e){
+  ['cliNome','nivel','desconto','margemAp','obs'].forEach(k=>{ if(e[k]!==undefined) Q[k]=e[k]; });
+  if(e.validade) Q.validadeAte = maisDias(e.validade);
+  if(Array.isArray(e.ars)){
+    Q.ars = e.ars.map(a=>{ const n = arNovo();
+      Object.assign(n,{nome:a.nome||'', area:a.area==null?'':a.area, tipo:a.tipo, faixa:a.faixa, metros:a.metros, suporte:a.suporte,
+        eletrica:a.eletrica, sol:a.sol, pessoas:a.pessoas||2, eletronicos:a.eletronicos??1});
+      if(a.btu){ n.btu=a.btu; n.manual=true; } return n; });
+  }
+  Q.itens = [...(e.serv||[]).filter(s=>servs.some(x=>x.id===s.id)).map(s=>({id:uid(), ref:s.id, nome:nomePreco(s.id), qtd:s.qtd, unit:null, desc:0})),
+    ...(e.itens||[]).filter(i=>i.nome).map(i=>({id:uid(), ref:null, nome:i.nome, qtd:1, unit:+i.valor||0, desc:0}))];
+  Q.ajustes = {};
+  salvarQ();
+  const conv = $('conversa').innerHTML;
+  paginaEditor(); $('conversa').innerHTML = conv;
+}
+function bolha(cls,txt,alertas){
+  const d=document.createElement('div'); d.className='msg '+cls; d.textContent=txt;
+  if(alertas&&alertas.length){ const ul=document.createElement('ul'); alertas.forEach(a=>{ const li=document.createElement('li'); li.textContent=a; ul.appendChild(li); }); d.appendChild(ul); }
+  $('conversa').appendChild(d); return d;
+}
+async function pedir(texto){
+  texto = texto.trim(); if(!texto || !Q) return;
+  $('pedido').value=''; bolha('eu',texto); $('chips').hidden=true;
+  const esp = bolha('ia pensando','Pensando'); $('btnPedir').disabled=true;
+  const historico = conversa;
+  try{
+    const j = await perguntarIA(texto); esp.remove();
+    if(j.erro){ bolha('erro', j.erro); return; }
+    const e=j.estado, resp = e.resposta || 'Pronto.';
+    if(e.modo!=='pergunta') aplicarIA(e);
+    conversa = [...historico, {pergunta:texto, resposta:resp}].slice(-6);
+    bolha('ia', resp, e.alertas);
+  }catch(err){ esp.remove(); bolha('erro', err && err.message ? err.message : 'Não consegui falar com o assistente.'); }
+  finally{ if($('btnPedir')) $('btnPedir').disabled=false; }
+}
+let rec = null;
+function iniciarAssistente(){
+  $('btnPedir').onclick = ()=>pedir($('pedido').value);
+  $('pedido').addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); pedir($('pedido').value); } });
+  $('chips').addEventListener('click', e=>{ if(e.target.tagName==='BUTTON') pedir(e.target.textContent); });
+  const Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!Reco) $('btnMic').hidden = true;
+  else $('btnMic').onclick = ()=>{
+    if(rec){ rec.stop(); return; }
+    rec = new Reco(); rec.lang='pt-BR'; rec.interimResults=true; rec.continuous=false;
+    const antes = $('pedido').value ? $('pedido').value+' ' : '';
+    rec.onresult = ev=>{ $('pedido').value = antes + [...ev.results].map(r=>r[0].transcript).join(''); };
+    rec.onend = ()=>{ $('btnMic')?.classList.remove('ouvindo'); rec=null; if($('pedido')?.value.trim()) pedir($('pedido').value); };
+    rec.onerror = ev=>{ if(ev.error==='not-allowed') toast('Libera o microfone no navegador'); };
+    $('btnMic').classList.add('ouvindo'); rec.start();
+  };
+  statusChave();
+}
+// IA: com chave salva neste aparelho, chama o Gemini direto do navegador (site publicado);
+// sem chave, usa o servidor local (python servidor.py), que guarda a chave dele.
+const lerChave = () => { try{ return localStorage.getItem('orcar-gemini')||''; }catch(e){ return ''; } };
+let servidorIA = false;
+const MODELOS = ['gemini-flash-latest','gemini-flash-lite-latest','gemini-3.8-flash','gemini-3.5-flash-lite'];
+const PADRAO_IA = {cliNome:'', nivel:'tipico', desconto:0, margemAp:0, pagto:'', validade:7, obs:'', ars:[], serv:[], itens:[]};
+let pacoteIA = null;
+async function carregarPacote(){
+  if(pacoteIA) return pacoteIA;
+  const txt = u => fetch(u,{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(u); return r.text(); });
+  const [instr, conh, exs, esq] = await Promise.all([txt('dados/instrucoes.md'), txt('dados/conhecimento.md'), txt('dados/exemplos.json'), txt('dados/esquema.json')]);
+  const P = ['Preço de mercado do aparelho (R$, econômico / médio / top), por potência e tipo:'];
+  TAM.forEach(t=>{ const e=B.estatisticas[t]; P.push(`- ${t}: `+['inverter_quente_frio','inverter_frio','on_off'].map(k=>{ const g=e[k]||e.todos; return `${k} ${Math.round(g.p25)}/${Math.round(g.mediana)}/${Math.round(g.p75)}`; }).join('; ')); });
+  const inst=B.servicos.instalacao.por_btu;
+  P.push('Instalação padrão (mínimo/normal/máximo): '+Object.entries(inst).map(([b,v])=>`${b}: ${v.min}/${v.tipico}/${v.max}`).join('; '));
+  [...B.servicos.extras,...servs].forEach(s=>P.push(`- ${s.id}: ${s.nome}, ${s.min}/${s.tipico}/${s.max}`));
+  const exemplos = JSON.parse(exs).map(x=>`Pedido: ${x.pedido}\nO que fazer: ${x.como}`).join('\n\n');
+  pacoteIA = {sistema: instr.replace('{{conhecimento}}',conh).replace('{{precos}}',P.join('\n')).replace('{{exemplos}}',exemplos), esquema: JSON.parse(esq)};
+  return pacoteIA;
+}
+function normalizarIA(e, atual){
+  if(e.modo==='pergunta') Object.keys(PADRAO_IA).forEach(k=>{ e[k]=atual[k]; });
+  e.alertas = (e.alertas||[]).filter(a=>a && a.trim()).slice(0,3);
+  (e.ars||[]).forEach(a=>{ a.metros=Math.max(0,Math.min(60,a.metros??3)); if(a.area!=null && a.area<=0) a.area=null; });
+  e.serv = (e.serv||[]).filter(s=>s.qtd>0); e.itens = e.itens||[];
+  return e;
+}
+const espera = ms => new Promise(r=>setTimeout(r,ms));
+async function geminiNavegador(texto, chave){
+  const p = await carregarPacote(), atual = {...PADRAO_IA, ...estadoParaIA()};
+  const contents = [];
+  conversa.forEach(h=>{ contents.push({role:'user',parts:[{text:h.pergunta}]}); contents.push({role:'model',parts:[{text:h.resposta}]}); });
+  contents.push({role:'user',parts:[{text:`Orçamento atual:\n${JSON.stringify(atual)}\n\nPedido: ${texto}`}]});
+  const corpo = JSON.stringify({systemInstruction:{parts:[{text:p.sistema}]}, contents,
+    generationConfig:{responseMimeType:'application/json', responseJsonSchema:p.esquema, temperature:0.2}});
+  let ultimo = '';
+  for(let rodada=0; rodada<3; rodada++){
+    if(rodada) await espera(3000*rodada);
+    for(const m of MODELOS){
+      let r;
+      try{
+        const ctl = new AbortController(), t = setTimeout(()=>ctl.abort(), 30000);
+        r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,
+          {method:'POST', headers:{'Content-Type':'application/json','x-goog-api-key':chave}, body:corpo, signal:ctl.signal});
+        clearTimeout(t);
+      }catch(err){ ultimo='rede'; continue; }
+      if(r.ok){
+        const j = await r.json(), c = (j.candidates||[{}])[0];
+        const partes = ((c.content||{}).parts||[]).filter(x=>!x.thought).map(x=>x.text||'').join('');
+        if(!partes) throw new Error('O assistente não conseguiu responder esse pedido. Tenta escrever de outro jeito.');
+        try{ return {estado: normalizarIA(JSON.parse(partes), atual)}; }
+        catch(e){ throw new Error('O assistente se enrolou na resposta. Tenta de novo.'); }
+      }
+      const corpoErro = await r.text();
+      if(r.status===400 && /API_KEY|api key/i.test(corpoErro) || r.status===401 || r.status===403) throw new Error('A chave do Gemini não foi aceita. Confere em Ajustes › Assistente de IA.');
+      if([404,429,500,503].includes(r.status)){ ultimo=r.status; continue; }
+      throw new Error(`O Gemini respondeu com erro ${r.status}. Tenta de novo.`);
+    }
+  }
+  if(ultimo===429) throw new Error('Passou do limite grátis do Google por agora. Espera um minuto e tenta de novo.');
+  if(ultimo==='rede') throw new Error('O Google não respondeu a tempo. Confere a internet e tenta de novo.');
+  throw new Error('O Google está sobrecarregado agora. Tenta de novo daqui a pouco.');
+}
+async function perguntarIA(texto){
+  const chave = lerChave();
+  if(chave) return geminiNavegador(texto, chave);
+  if(!servidorIA) throw new Error('Pra usar o assistente, coloca tua chave grátis do Gemini em Ajustes › Assistente de IA.');
+  const r = await fetch('/api/assistente',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({texto, estado:estadoParaIA(), historico:conversa})});
+  return r.json();
+}
+function statusChave(){
+  const chave = lerChave();
+  if($('chaveStatus')){
+    $('chaveStatus').textContent = chave ? 'Chave salva neste aparelho.' : 'Nenhuma chave salva neste aparelho.';
+    $('chaveGemini').value = ''; $('chaveGemini').placeholder = chave ? '•••••••• (salva)' : 'Cola a chave aqui';
+    $('btnChave').textContent = chave ? 'Trocar chave' : 'Salvar chave';
+  }
+  if($('iaStatus')) $('iaStatus').textContent = (chave || servidorIA) ? '' : 'Pra ligar o assistente, coloca tua chave grátis do Gemini em Ajustes. O resto funciona normal.';
+}
+// Só pergunta pelo servidor local quando a página roda nele (no GitHub Pages essa chamada dava 404)
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))
+  fetch('/api/status').then(r=>r.ok?r.json():{}).then(j=>{ servidorIA = !!j.ia; statusChave(); }).catch(()=>{});
+
+// ================================================================ começo
+// Primeira vez nesta versão: traz os orçamentos da versão antiga (Clientes) com número ORC
+function migrar(){
+  if(Array.isArray(L)) return;
+  L = [];
+  const antigos = ler('orcar-clientes', []), rasc = ler('orcar-v3', null);
+  const mapa = {rascunho:'rascunho', enviado:'enviado', aprovado:'aceito', perdido:'recusado'};
+  const converter = (e, r) => {
+    const q = orcNovo();
+    Object.assign(q, {id:e.id||uid(), cliNome:e.cliNome||'', cliFone:e.cliFone||'', cliEnd:e.cliEnd||'', nivel:e.nivel||'tipico',
+      desconto:e.desconto||0, margemAp:e.margemAp||0, obs:e.obs??C.obs, mandarOpcoes:!!e.mandarOpcoes, ars:e.ars||[], mexido:true});
+    q.itens = [...Object.entries(e.serv||{}).filter(([,n])=>n>0).map(([id,n])=>({id:uid(), ref:id, nome:nomePreco(id), qtd:n, unit:null, desc:0})),
+      ...(e.itens||[]).filter(i=>i.nome&&i.valor>0).map(i=>({id:uid(), ref:null, nome:i.nome, qtd:1, unit:+i.valor, desc:0}))];
+    if(r){ q.status = mapa[r.status]||'rascunho'; q.criado=r.criado; q.atualizado=r.atualizado; q.aceitoEm=r.aprovadoEm||null;
+      if(q.status!=='rascunho') q.enviadoEm = r.atualizado; }
+    q.validadeAte = maisDias(e.validade||C.validade, q.criado);
+    return q;
+  };
+  [...antigos].reverse().forEach(r=>{ if(r.estado) L.unshift(converter(r.estado, r)); });
+  if(rasc && rasc.ars && !antigos.some(r=>r.id===rasc.id) && (rasc.cliNome || (rasc.ars||[]).some(a=>a.area>0))) L.unshift(converter(rasc, null));
+  L.forEach(q=>{ const o=montar(q); q.total=o.total; q.lucro=o.lucro; });
+  gravarL();
+}
+migrar();
+completarAceitos();
+marca();
+rota();
+})();
+</script>
+</body>
+</html>
