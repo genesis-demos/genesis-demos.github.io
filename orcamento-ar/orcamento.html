@@ -226,6 +226,74 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 }
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
+/* simples: letra grande, botão grande, uma coisa por vez */
+body{font-size:17px}
+:root{--mut:#B4B4BD}
+:root[data-theme="light"]{--mut:#4B4B55}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--mut:#4B4B55}}
+.sub,label{font-size:15px}
+h2{font-size:19px}
+input,select,textarea,button{min-height:50px}
+.op{min-height:54px;font-size:16px}.op small{font-size:14px}.op.ind::after{font-size:12px}
+.chk{font-size:16px;min-height:44px}
+input[type=checkbox]{width:26px;height:26px}
+.step button{width:54px;font-size:26px}.step output{min-width:60px;font-size:18px}
+.mic{width:60px;font-size:24px}
+.msg{font-size:16px}.msg.ia ul,.aviso{font-size:15px}
+.chips button{min-height:44px;font-size:15px}
+.x{min-height:44px;width:44px}
+.ligar{min-height:44px;padding:0 6px}
+.tab-itens input{min-height:46px}
+.it-sub,.tot-l,.rot-m{font-size:15px}
+.badge{font-size:14px;padding:3px 11px}
+.kpi .rot{font-size:14px;text-transform:none;letter-spacing:0}.kpi b{font-size:24px}.kpi .sub{font-size:14px}
+.kpis{grid-template-columns:1fr 1fr}
+.cartao{padding:16px}.cartao .l3{font-size:16px}
+.abas button{min-height:50px;font-size:16px}
+details>summary{font-size:17px;min-height:48px;display:flex;align-items:center}
+details>summary::before{content:"+";width:24px;font-size:22px;flex:none}
+details[open]>summary::before{content:"−"}
+details.card{padding:6px 16px}details.card[open]{padding-bottom:16px}
+details.card>summary{color:var(--ink);font-size:18px}
+.pg.simples{max-width:680px}
+.simples .grade,.simples .srv-grade{grid-template-columns:minmax(0,1fr);gap:0}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.passos button{flex-direction:column;gap:6px;border:0;border-top:5px solid var(--line);border-radius:0;padding:8px 0 0;min-height:48px;color:var(--mut);font-size:16px}
+.passos button.on{border-top-color:var(--acc);color:var(--ink);font-weight:700}
+.passos button.feito{border-top-color:var(--ok)}
+.trav .passos{display:none}
+.pg[data-passo="1"] [data-p]:not([data-p="1"]),.pg[data-passo="2"] [data-p]:not([data-p="2"]),.pg[data-passo="3"] [data-p]:not([data-p="3"]){display:none!important}
+.grande{width:100%;min-height:58px;font-size:18px}
+.srv{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.srv:first-child{border-top:0}
+.srv .sub{display:block}
+.res{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.res:first-child{border-top:0}
+.res b{white-space:nowrap;font-weight:600}
+.simples .tit h1{font-size:22px;overflow-wrap:anywhere}
+.barra .in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 16px}
+.barra .total{flex:1;min-width:0}
+body.ed .barra{display:block;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:5}
+body.ed{padding-bottom:90px}
+body.ed.trav .barra{display:none}
+.barra button{min-height:54px;font-size:17px;padding:8px 16px}
+.barra .total b{display:block;font-size:22px;color:var(--acc);white-space:nowrap}
+[hidden]{display:none!important}
+@media (max-width:640px){
+  .topo .in{gap:10px}.marca span:not(.ico){display:inline}
+  #btnTema{margin-left:auto}
+  .nav{position:fixed;left:0;right:0;bottom:0;height:66px;background:#0B0B0C;border-top:1px solid #2A2A30;gap:0;z-index:7}
+  .nav a{flex:1;justify-content:center;font-size:16px;padding:0;border-bottom:0;border-top:3px solid transparent}
+  .nav a.on{border-top-color:#22D3EE}
+  body{padding-bottom:76px}
+  body.ed:not(.trav) .nav{display:none}
+  .cab-lista>a,.cab-lista>a button{width:100%}.cab-lista>a button{min-height:60px;font-size:19px}
+  .opcoes.c5{gap:5px}.opcoes.c5 .op{padding:6px 0;font-size:15px}
+  .pg{padding:18px 14px 30px}
+}
+.duas>*{min-width:0}
+@media (max-width:350px){.duas{grid-template-columns:minmax(0,1fr)}}
+@media print{body{padding:0!important}}
 /* folha A4 do orçamento */
 .folha-fundo{background:#D4D4D8;min-height:100vh;padding:24px 8px}
 .folha-bar{max-width:210mm;margin:0 auto 16px;display:flex;justify-content:space-between;gap:8px}
@@ -286,9 +354,9 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 </header>
 <main id="app"></main>
 <div class="barra"><div class="in">
+  <button id="barVolta">Voltar</button>
   <div class="total"><span class="sub">Total</span><b id="barTotal">R$ 0</b></div>
-  <button id="barPdf">PDF</button>
-  <button class="pri" id="barWhats">WhatsApp</button>
+  <button class="pri" id="barWhats">Continuar</button>
 </div></div>
 <dialog id="catalogo">
   <div class="dlg-cab"><b>Adicionar serviço</b><button class="x" data-fechar aria-label="Fechar">✕</button></div>
@@ -333,7 +401,7 @@ function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('on')
 
 // ================================================================ base de preços
 const TIPOS = {inverter_quente_frio:'Quente e frio (inverter)', inverter_frio:'Só frio (inverter)', on_off:'Convencional (mais barato)'};
-const FAIXAS = [['p25','Econômico'],['mediana','Médio'],['p75','Top'],['cliente','Cliente já tem']];
+const FAIXAS = [['cliente','Cliente já tem'],['p25','Mais barato'],['mediana','Médio'],['p75','Melhor']];
 const ROT = {p25:'econômico',mediana:'médio',p75:'top'};
 const NIVEIS = [['min','Amigo −15%',-15],['tipico','Normal',0],['max','Difícil +20%',20]];
 const ext = Object.fromEntries(B.servicos.extras.map(s=>[s.id,s]));
@@ -379,7 +447,7 @@ const pagtoPadrao = () => `Pix com ${nf(C.pix)}% de desconto ou ${C.parcelas}x n
 const PAGTO_SUGESTOES = () => [pagtoPadrao(), 'À vista no Pix', '50% na aprovação e 50% na instalação', `${C.parcelas}x no cartão`, 'Entrada no Pix e o resto no cartão'];
 
 // ================================================================ orçamentos (guardados no navegador)
-const STATUS = {rascunho:'Rascunho', enviado:'Enviado', aceito:'Aceito', recusado:'Recusado'};
+const STATUS = {rascunho:'Não enviado', enviado:'Enviado', aceito:'Fechado', recusado:'Não fechou'};
 let L = ler('orcar-orcamentos', null);
 const gravarL = () => gravar('orcar-orcamentos', L);
 
@@ -399,7 +467,7 @@ function orcNovo(){
   const agora = new Date().toISOString();
   return {id:uid(), numero:proxNumero(), status:'rascunho', criado:agora, atualizado:agora, enviadoEm:null, aceitoEm:null, mexido:false,
     cliNome:'', cliFone:'', cliDoc:'', cliEnd:'', nivel:'tipico', desconto:0, margemAp:0, validadeAte:maisDias(C.validade), prazo:C.prazo,
-    pagamento:pagtoPadrao(), deslocamento:0, obs:C.obs, mandarOpcoes:false, ars:[arNovo()], itens:[], ajustes:{}};
+    pagamento:pagtoPadrao(), deslocamento:0, obs:C.obs, mandarOpcoes:false, ars:[], itens:[], ajustes:{}};
 }
 
 // ================================================================ cálculo
@@ -481,6 +549,7 @@ function sairDoEditor(){
   if(Q && !Q.mexido && Q.status==='rascunho'){ L = L.filter(x=>x.id!==Q.id); gravarL(); devolverNumero(Q.numero); }
   Q = null;
 }
+const arAberto = new Set(); // quais aparelhos estão com “Mais opções” aberto
 function rota(){
   const h = location.hash.replace(/^#/,'') || '/';
   const m = h.match(/^\/orcamento\/([^/]+)(\/pdf|\/os)?$/);
@@ -491,7 +560,7 @@ function rota(){
   if(m){
     const q = L.find(x=>x.id===m[1]);
     if(!q){ location.hash = '#/'; return; }
-    if(Q!==q){ conversa = []; pixAberto = null; }
+    if(Q!==q){ passo = q.status==='rascunho' ? (q.total>0?3:1) : 3; arAberto.clear(); conversa = []; pixAberto = null; }
     if(m[2]==='/os' && !(q.status==='aceito' && q.servico)){ location.hash = '#/orcamento/'+q.id; return; }
     Q = q;
     if(!m[2]) document.title = `${q.numero} · Orçamentos de Ar`;
@@ -542,8 +611,8 @@ function msgRetorno(q){ return `Oi ${primeiro(q.cliNome)}, tudo bem? Passando pr
 function msgHigien(q){ return `Oi ${primeiro(q.cliNome)}, tudo bem? Já faz quase um ano da instalação do teu ar. A higienização anual deixa ele gelando melhor e gastando menos luz. Quer que eu agende?`; }
 
 // ================================================================ página: lista de orçamentos
-let abaLista = 'esperando';
-const ABAS = [['esperando','Aguardando retorno'],['rascunho','Rascunhos'],['aceito','Aceitos'],['recusado','Recusados'],['todos','Todos']];
+let abaLista = 'todos';
+const ABAS = [['todos','Todos'],['esperando','Esperando resposta'],['aceito','Fechados'],['rascunho','Não enviados'],['recusado','Não fechou']];
 function acompanhamento(q){
   const dias = q.enviadoEm ? diasDesde(q.enviadoEm) : null;
   const atrasado = q.status==='enviado' && dias!==null && dias >= (C.seguir||3);
@@ -554,21 +623,17 @@ function acompanhamento(q){
 function paginaLista(){
   const soma = st => L.filter(q=>q.status===st).reduce((t,q)=>t+q.total,0);
   const conta = st => L.filter(q=>q.status===st).length;
-  const decididos = conta('aceito')+conta('recusado');
-  const enviados = L.filter(q=>q.status!=='rascunho').length;
-  const lucroAceito = L.filter(q=>q.status==='aceito').reduce((t,q)=>t+(q.lucro||0),0);
   const lemb = L.filter(q=>q.status==='aceito' && q.servico?.concluidoEm && diasDesde(q.servico.concluidoEm)>=300);
   app.innerHTML = `<div class="pg">
     <div class="cab-lista">
-      <div><h1>Orçamentos</h1><div class="sub">Tudo que foi cotado, e quem está esperando uma ligação tua.</div></div>
+      <div><h1>Orçamentos</h1></div>
       <a href="#/novo"><button class="pri">+ Novo orçamento</button></a>
     </div>
     <div class="kpis">
-      <div class="kpi"><span class="rot">Aguardando retorno</span><b>${brl(soma('enviado'))}</b><span class="sub">${conta('enviado')} ${conta('enviado')===1?'orçamento':'orçamentos'}</span></div>
-      <div class="kpi"><span class="rot">Aceitos</span><b>${brl(soma('aceito'))}</b><span class="sub">${conta('aceito')} · lucro ${brl(lucroAceito)}</span></div>
-      <div class="kpi"><span class="rot">Taxa de aceite</span><b>${decididos? Math.round(conta('aceito')/decididos*100)+'%' : '—'}</b><span class="sub">de ${decididos} ${decididos===1?'decidido':'decididos'}</span></div>
-      <div class="kpi"><span class="rot">Enviados</span><b>${enviados}</b><span class="sub">no total</span></div>
+      <div class="kpi"><span class="rot">Esperando resposta</span><b>${conta('enviado')}</b><span class="sub">${brl(soma('enviado'))}</span></div>
+      <div class="kpi"><span class="rot">Fechados</span><b>${conta('aceito')}</b><span class="sub">${brl(soma('aceito'))}</span></div>
     </div>
+    ${C.nome?'':`<section class="card"><b>Falta o nome da tua empresa</b><p class="sub" style="margin:4px 0 12px">Ele sai no orçamento que o cliente recebe.</p><a href="#/ajustes"><button class="grande">Colocar agora</button></a></section>`}
     ${lemb.length?`<section class="card"><h2>Hora da higienização</h2>${lemb.map(q=>`<div class="lemb"><div><b>${esc(q.cliNome||'Sem nome')}</b><div class="sub">Instalou há ${Math.floor(diasDesde(q.servico.concluidoEm)/30)} meses · ${q.numero}</div></div><button data-higien="${q.id}">Chamar no WhatsApp</button></div>`).join('')}</section>`:''}
     <div class="abas" role="tablist">${ABAS.map(([k,r])=>`<button data-aba="${k}" class="${abaLista===k?'on':''}" aria-pressed="${abaLista===k}">${r}</button>`).join('')}</div>
     <div class="filtros"><input id="busca" placeholder="Buscar cliente ou número" value="${esc(paginaLista.busca||'')}"></div>
@@ -609,103 +674,112 @@ app.addEventListener('click', e=>{
 app.addEventListener('input', e=>{ if(e.target.id==='busca'){ paginaLista.busca = e.target.value; desenharLista(); } });
 
 // ================================================================ página: editor do orçamento
+let passo = 1;           // 1 cliente, 2 serviço, 3 conferir e enviar
+const PASSOS = ['Cliente','Serviço','Conferir'];
 const travado = q => q.status==='aceito' || q.status==='recusado';
 function salvarQ(){
   Q.mexido = true; Q.atualizado = new Date().toISOString();
   const o = montar(Q); Q.total = o.total; Q.lucro = o.lucro;
   gravarL();
-  const s = $('salvo'); if(s) s.textContent = 'Salvo neste aparelho';
+  const s = $('salvo'); if(s) s.textContent = '· salvo';
 }
 function paginaEditor(){
   const o = montar(Q); Q.total = o.total; Q.lucro = o.lucro;
-  app.innerHTML = `<div class="pg">
-    <div class="cab-ed">
+  if(travado(Q)) passo = 3;
+  document.body.classList.toggle('trav', travado(Q));
+  const antigos = [...new Set(L.filter(q=>q!==Q && q.cliNome).map(q=>q.cliNome))];
+  app.innerHTML = `<div class="pg simples" data-passo="${passo}">
+    <div class="cab-ed" style="margin-bottom:16px">
       <div>
-        <a class="volta" href="#/">← Orçamentos</a>
-        <div class="tit"><h1>${Q.numero}</h1><span class="badge ${Q.status}">${STATUS[Q.status]}</span></div>
-        <div class="salvo" id="salvo">${Q.mexido?'Salvo neste aparelho':''}</div>
+        <a class="volta" href="#/" style="min-height:44px">← Orçamentos</a>
+        <div class="tit"><h1>${esc(Q.cliNome||'Novo orçamento')}</h1><span class="badge ${Q.status}">${STATUS[Q.status]}</span></div>
+        <div class="sub">${Q.numero} <span id="salvo">${Q.mexido?'· salvo':''}</span></div>
       </div>
-      <div class="acoes" id="acoes"></div>
     </div>
+    <div class="passos">${PASSOS.map((r,i)=>`<button data-passo-ir="${i+1}">${i+1}. ${r}</button>`).join('')}</div>
+    <div id="acoes"></div>
     <div id="servico"></div>
     <div class="grade">
       <fieldset id="colEsq" ${travado(Q)?'disabled':''}>
-        <section class="card assist">
-          <div class="pergunta">Fala o que o cliente precisa</div>
+        <section class="card" data-p="1">
+          <div class="campo"><label for="cliNome">Nome do cliente</label><input id="cliNome" data-q="cliNome" list="antigos" autocomplete="off" autocapitalize="words" value="${esc(Q.cliNome)}">
+            <datalist id="antigos">${antigos.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
+          <div class="campo"><label for="cliFone">WhatsApp</label><input id="cliFone" data-q="cliFone" type="tel" inputmode="tel" autocomplete="off" placeholder="54 99999-9999" value="${esc(Q.cliFone)}"></div>
+          <div><label for="cliEnd">Endereço</label><input id="cliEnd" data-q="cliEnd" autocomplete="off" placeholder="Rua, número, bairro" value="${esc(Q.cliEnd)}"></div>
+          <details style="margin-top:8px" ${Q.cliDoc?'open':''}><summary>CPF ou CNPJ</summary>
+            <label for="cliDoc"><span id="cliDocAviso" class="atraso">${esc(DocPix.avisoDoc(Q.cliDoc))}</span></label><input id="cliDoc" data-q="cliDoc" data-doc autocomplete="off" placeholder="Só se precisar" aria-label="CPF ou CNPJ" value="${esc(Q.cliDoc||'')}"></details>
+        </section>
+        <section class="card assist" data-p="2">
+          <div class="pergunta" style="font-size:17px">Fala ou escreve o serviço</div>
           <div id="conversa"></div>
           <div class="caixa">
-            <textarea id="pedido" rows="2" placeholder="Ex.: sala de 25 m² e quarto de 12, cliente quer o médio, uns 6 metros de cano na sala"></textarea>
+            <textarea id="pedido" rows="2" aria-label="Pedido" placeholder="Ex.: sala de 25 m² e quarto de 12, aparelho médio"></textarea>
             <button class="mic" id="btnMic" aria-label="Falar" title="Falar">🎤</button>
-            <button class="pri" id="btnPedir">Montar</button>
           </div>
-          <div class="chips" id="chips">
-            <button>Sala 20 m² e quarto 10 m², modelo médio</button>
-            <button>Só higienização de 3 aparelhos de 12 mil</button>
-            <button>Quantos metros de cano aguenta um 12 mil?</button>
-          </div>
+          <button class="pri grande" id="btnPedir" style="margin-top:10px">Montar pra mim</button>
+          <div class="chips" id="chips" hidden></div>
           <div class="sub" id="iaStatus"></div>
         </section>
-        <section class="card">
-          <h2>Cliente</h2>
-          <div class="duas campo">
-            <div><label for="cliNome">Nome</label><input id="cliNome" data-q="cliNome" placeholder="Nome do cliente" value="${esc(Q.cliNome)}"></div>
-            <div><label for="cliFone">WhatsApp</label><input id="cliFone" data-q="cliFone" inputmode="tel" placeholder="54 99999-9999" value="${esc(Q.cliFone)}"></div>
-          </div>
-          <div class="campo"><label for="cliDoc">CPF ou CNPJ <span id="cliDocAviso" class="atraso">${esc(DocPix.avisoDoc(Q.cliDoc))}</span></label><input id="cliDoc" data-q="cliDoc" data-doc autocomplete="off" placeholder="Opcional" value="${esc(Q.cliDoc||'')}"></div>
-          <div><label for="cliEnd">Endereço da instalação</label><input id="cliEnd" data-q="cliEnd" placeholder="Rua, número, bairro" value="${esc(Q.cliEnd)}"></div>
-        </section>
-        <section class="card">
-          <h2>Aparelhos e instalação</h2>
+        <section class="card" data-p="2">
+          <h2>Instalar ar</h2>
           <div id="ambientes"></div>
-          <button class="add" id="btnAmb">+ Adicionar ar</button>
+          <button class="add grande" id="btnAmb">+ Colocar um ar</button>
         </section>
-        <section class="card">
-          <div class="itens-cab"><h2>Itens</h2>
-            <div style="display:flex;gap:8px"><button class="fantasma" id="btnAvulso">+ Item avulso</button><button id="btnCatalogo">Adicionar serviço</button></div></div>
-          <div id="itens"></div>
+        <section class="card" data-p="2">
+          <h2>Limpeza e outros serviços</h2>
+          <div id="servicosRapidos"></div>
+          <button class="add grande" id="btnCatalogo">+ Ver todos os serviços</button>
         </section>
-        <section class="card" id="cardOpcoes">
-          <h2>Três opções pro cliente</h2>
-          <div class="trio" id="trio"></div>
-          <label class="chk" style="margin-top:10px"><input type="checkbox" data-q="mandarOpcoes" ${Q.mandarOpcoes?'checked':''}> Mandar as três opções no WhatsApp e no PDF</label>
-        </section>
+        <section class="card" data-p="3"><h2>O que vai no orçamento</h2><div id="resumo"></div></section>
       </fieldset>
-      <fieldset id="colDir" ${travado(Q)?'disabled':''}>
-        <section class="card">
-          <h2>Condições</h2>
+      <section class="card" data-p="3" id="totais"></section>
+      <div data-p="3">${travado(Q)?'':`<button class="pri grande" data-acao="whats">Enviar no WhatsApp</button>`}
+        <button class="grande" data-acao="pdf" style="margin:10px 0 16px">Ver em PDF</button></div>
+      <fieldset id="colDir" data-p="3" ${travado(Q)?'disabled hidden':''}>
+        <details class="card"><summary>Mudar preços e dar desconto</summary>
+          <div class="campo"><label for="desconto">Desconto no total (%)</label><input id="desconto" data-q="desconto" type="number" inputmode="decimal" min="0" max="100" step="1" value="${Q.desconto||0}"></div>
+          <div class="campo"><label for="deslocamento">Deslocamento (R$)</label><input id="deslocamento" data-q="deslocamento" data-dinheiro inputmode="decimal" style="text-align:right" value="${dec(Q.deslocamento)}"></div>
+          <div class="campo"><label>Preço da mão de obra</label><div class="opcoes c3" id="nivel"></div></div>
+          <div id="itens"></div>
+          <button class="add grande" id="btnAvulso">+ Outra cobrança</button>
+        </details>
+        <details class="card"><summary>Pagamento, prazo e garantia</summary>
           <div class="campo"><label for="pagamento">Pagamento</label><input id="pagamento" data-q="pagamento" list="pagtos" value="${esc(Q.pagamento)}">
             <datalist id="pagtos">${PAGTO_SUGESTOES().map(p=>`<option value="${esc(p)}">`).join('')}</datalist></div>
           <div class="duas campo">
-            <div><label for="prazo">Instalação (dias)</label><input id="prazo" data-q="prazo" type="number" min="0" value="${Q.prazo??''}"></div>
-            <div><label for="validadeAte">Validade</label><input id="validadeAte" data-q="validadeAte" type="date" value="${Q.validadeAte||''}"></div>
+            <div><label for="prazo">Instala em (dias)</label><input id="prazo" data-q="prazo" type="number" inputmode="numeric" min="0" value="${Q.prazo??''}"></div>
+            <div><label for="validadeAte">Preço vale até</label><input id="validadeAte" data-q="validadeAte" type="date" value="${Q.validadeAte||''}"></div>
           </div>
-          <div class="duas campo">
-            <div><label for="deslocamento">Deslocamento (R$)</label><input id="deslocamento" data-q="deslocamento" data-dinheiro inputmode="decimal" style="text-align:right" value="${dec(Q.deslocamento)}"></div>
-            <div><label for="desconto">Desconto geral (%)</label><input id="desconto" data-q="desconto" type="number" min="0" max="100" step="1" value="${Q.desconto||0}"></div>
-          </div>
-          <div class="campo"><label>Preço do serviço</label><div class="opcoes c3" id="nivel"></div></div>
-          <div><label for="obs">Observações no PDF</label><textarea id="obs" data-q="obs" rows="3" placeholder="Ex.: garantia, o que está incluso, o que fica por conta do cliente.">${esc(Q.obs)}</textarea></div>
-        </section>
-        <section class="card" id="totais"></section>
-        <section class="card" id="cardConsumo"><h2>Conta de luz estimada</h2><div class="mini-k" style="margin-top:0" id="consumoK"></div><p class="sub" style="margin:10px 0 0" id="consumoNota"></p></section>
-        <section class="card"><h2>Teu lucro <span class="sub">(só tu vê)</span></h2><div class="mini-k lucro" style="margin-top:0" id="lucroK"></div>
-          <div style="margin-top:12px"><label for="margemAp">Lucro sobre o aparelho (%)</label><input id="margemAp" data-q="margemAp" type="number" step="1" value="${Q.margemAp||0}"></div></section>
+          <div><label for="obs">Recado no orçamento</label><textarea id="obs" data-q="obs" rows="3">${esc(Q.obs)}</textarea></div>
+        </details>
+        <details class="card" id="cardOpcoes"><summary>Oferecer 3 opções de aparelho</summary>
+          <div class="trio" id="trio"></div>
+          <label class="chk" style="margin-top:10px"><input type="checkbox" data-q="mandarOpcoes" ${Q.mandarOpcoes?'checked':''}> Mandar as três pro cliente</label>
+        </details>
+        <details class="card"><summary>Quanto eu ganho</summary><div class="mini-k lucro" style="margin-top:0" id="lucroK"></div>
+          <div style="margin-top:12px"><label for="margemAp">Meu lucro no aparelho (%)</label><input id="margemAp" data-q="margemAp" type="number" inputmode="decimal" step="1" value="${Q.margemAp||0}"></div></details>
+        <details class="card" id="cardConsumo"><summary>Conta de luz do cliente</summary><div class="mini-k" style="margin-top:0" id="consumoK"></div><p class="sub" style="margin:10px 0 0" id="consumoNota"></p></details>
       </fieldset>
     </div>
+    <details class="card" data-p="3"><summary>Copiar ou apagar</summary><div class="acoes">
+      <button data-acao="duplicar">Fazer uma cópia</button><button data-acao="excluir">Apagar</button></div></details>
   </div>`;
+  irPasso(passo, true);
   desenharAcoes(); desenharServico(); renderNivel(); renderArs(); atualizar();
   iniciarAssistente();
 }
+function irPasso(n, semRolar){
+  passo = n; const pg = document.querySelector('.pg.simples'); if(!pg) return;
+  pg.dataset.passo = n;
+  pg.querySelectorAll('[data-passo-ir]').forEach(b=>{ const i=+b.dataset.passoIr; b.className = i===n?'on':i<n?'feito':''; if(i===n) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
+  $('barVolta').hidden = n===1; $('barWhats').textContent = n===3 ? 'Enviar' : 'Continuar';
+  if(!semRolar) window.scrollTo(0,0);
+}
+app.addEventListener('click', e=>{ const b=e.target.closest('[data-passo-ir]'); if(b && Q) irPasso(+b.dataset.passoIr); });
 function desenharAcoes(){
   const st = Q.status;
-  $('acoes').innerHTML = [
-    `<button data-acao="pdf">PDF</button>`,
-    !travado(Q) ? `<button data-acao="whats">Enviar no WhatsApp</button>` : '',
-    st==='enviado' ? `<button data-acao="recusado">✕ Recusado</button><button class="escuro" data-acao="aceito">✓ Aceito</button>` : '',
-    travado(Q) ? `<button data-acao="reabrir">Reabrir</button>` : '',
-    `<button data-acao="duplicar">Duplicar</button>`,
-    `<button class="fantasma" data-acao="excluir" title="Excluir orçamento" aria-label="Excluir orçamento">🗑</button>`
-  ].join('');
+  $('acoes').innerHTML = st==='enviado' ? `<section class="card" data-p="3"><b>O cliente respondeu?</b><div class="duas" style="margin-top:10px"><button class="escuro" data-acao="aceito">✓ Fechou</button><button data-acao="recusado">✕ Não fechou</button></div></section>`
+    : travado(Q) ? `<button data-acao="reabrir" class="grande" style="margin-bottom:16px">Mudar o orçamento</button>` : '';
 }
 function mudarStatus(st){
   const agora = new Date().toISOString();
@@ -715,18 +789,19 @@ function mudarStatus(st){
   salvarQ();
 }
 async function enviarWhats(){
+  if(!montar(Q).linhas.length){ toast('Coloca um ar ou um serviço primeiro'); irPasso(2); return; }
   const t = textoWhats(Q); await copiar(t);
   if(Q.status==='rascunho') mudarStatus('enviado'); else salvarQ();
   toast(abrirWhats(Q.cliFone,t)? 'Abrindo o WhatsApp do cliente' : 'Orçamento copiado. É só colar no WhatsApp.');
   paginaEditor();
 }
 app.addEventListener('click', e=>{
-  const b = e.target.closest('[data-acao]'); if(!b || !Q || !$('acoes')?.contains(b)) return;
+  const b = e.target.closest('[data-acao]'); if(!b || !Q || !$('acoes')) return;
   const a = b.dataset.acao;
   if(a==='pdf'){ salvarQ(); location.hash = `#/orcamento/${Q.id}/pdf`; }
   if(a==='whats') enviarWhats();
-  if(a==='recusado'){ mudarStatus('recusado'); toast('Orçamento recusado'); paginaEditor(); }
-  if(a==='aceito'){ mudarStatus('aceito'); toast('Orçamento aceito, serviço fechado!'); paginaEditor(); }
+  if(a==='recusado'){ mudarStatus('recusado'); toast('Marcado como não fechou'); paginaEditor(); }
+  if(a==='aceito'){ mudarStatus('aceito'); toast('Serviço fechado! Agora marca o dia.'); paginaEditor(); }
   if(a==='reabrir'){ const s = Q.servico;
     if(Q.status==='aceito' && s && (s.data || s.pagamentos.length) && !confirm('Esse serviço já tem agenda ou recebimento. Reabrir tira ele da lista de Serviços até ser aceito de novo, com os preços de hoje. Reabrir?')) return;
     delete Q.fechado; Q.status='enviado'; salvarQ(); paginaEditor(); }
@@ -736,8 +811,16 @@ app.addEventListener('click', e=>{
   if(a==='excluir'){ if(!confirm(`Excluir o orçamento ${Q.numero}? Não dá pra desfazer, e o número não volta a ser usado.`)) return;
     L = L.filter(x=>x.id!==Q.id); gravarL(); Q = null; location.hash = '#/'; toast('Orçamento excluído'); }
 });
-$('barPdf').onclick = ()=>{ if(Q){ salvarQ(); location.hash = `#/orcamento/${Q.id}/pdf`; } };
-$('barWhats').onclick = ()=>{ if(Q && !travado(Q)) enviarWhats(); };
+$('barVolta').onclick = ()=>{ if(Q) irPasso(passo-1); };
+$('barWhats').onclick = ()=>{ if(!Q || travado(Q)) return;
+  if(passo===1) irPasso(2);
+  else if(passo===2){ if(montar(Q).linhas.length) irPasso(3); else toast('Coloca um ar ou um serviço primeiro'); }
+  else enviarWhats(); };
+// Cliente que já tem orçamento: completa o que está em branco
+app.addEventListener('change', e=>{ if(e.target.id!=='cliNome' || !Q) return;
+  const v = L.find(q=>q!==Q && q.cliNome && q.cliNome===Q.cliNome); if(!v) return;
+  let pos = 0; ['cliFone','cliEnd','cliDoc'].forEach(k=>{ if(!Q[k] && v[k]){ Q[k]=v[k]; $(k).value=v[k]; pos++; } });
+  if(pos){ salvarQ(); toast('Dados do cliente preenchidos'); } });
 
 // CPF ou CNPJ: avisa enquanto digita e põe a pontuação ao sair do campo
 app.addEventListener('input', e=>{ if(e.target.dataset.doc!==undefined) $(e.target.id+'Aviso').textContent = DocPix.avisoDoc(e.target.value); });
@@ -748,6 +831,7 @@ app.addEventListener('input', e=>{
   const el = e.target, k = el.dataset.q; if(!k || !Q) return;
   if(el.dataset.dinheiro!==undefined) return; // dinheiro: só ao sair do campo
   Q[k] = el.type==='checkbox'? el.checked : el.type==='number'? (el.value===''? 0 : +el.value) : el.value;
+  if(k==='cliNome') document.querySelector('.tit h1').textContent = Q.cliNome||'Novo orçamento';
   salvarQ(); if(k==='margemAp') renderArs(); atualizar();
 });
 app.addEventListener('change', e=>{
@@ -767,37 +851,52 @@ function renderArs(){
     const c = carga(a), ind = indicado(c);
     if(!a.manual && c) a.btu = ind;
     return `<div class="ar" data-i="${i}">
-      <div class="ar-topo"><input data-k="nome" value="${esc(a.nome)}" placeholder="Ar ${i+1} (ex.: quarto, sala)" aria-label="Nome do cômodo">
-        <button class="x" data-del="${i}" title="Remover este ar" aria-label="Remover este ar">✕</button></div>
-      <div class="ar-grade">
-        <div><div class="pergunta">Cômodo</div>
+      <div class="ar-topo"><input data-k="nome" value="${esc(a.nome)}" placeholder="Onde vai? Ex.: quarto" aria-label="Onde vai o ar">
+        <button class="x" data-del="${i}" title="Tirar este ar" aria-label="Tirar este ar">✕</button></div>
+      ${a.nome?'':`<div class="chips campo" style="margin-top:0">${['Quarto','Sala','Cozinha','Escritório'].map(n=>`<button data-nome="${n}">${n}</button>`).join('')}</div>`}
+      <div class="campo"><div class="pergunta">Potência (BTU)</div>
+        <div class="opcoes c5">${TAM.map(t=>`<button class="op ${t===a.btu?'on':''} ${c&&t===ind?'ind':''}" data-btu="${t}">${mil(t)}</button>`).join('')}</div>
+        <div class="linha" style="border:0;padding-bottom:0"><div>Não sabe? Põe o tamanho do cômodo</div>
           <div class="area"><input data-k="area" type="number" inputmode="decimal" min="0" step="0.5" value="${a.area??''}" placeholder="0" aria-label="Tamanho do cômodo em m²"><span class="sub">m²</span></div></div>
-        <div><div class="pergunta">Potência (BTU)</div>
-          <div class="opcoes c5">${TAM.map(t=>`<button class="op ${t===a.btu?'on':''} ${c&&t===ind?'ind':''}" data-btu="${t}">${mil(t)}</button>`).join('')}</div>
-          ${c&&a.btu<ind?'<div class="aviso">Fraco pra esse cômodo: vai ficar no máximo e não gelar.</div>':''}
-          ${c>30000?'<div class="aviso">Acima de 30 mil: divide em dois aparelhos ou usa piso-teto/cassete.</div>':''}</div>
-      </div>
-      <div class="campo" style="margin-top:12px"><div class="pergunta">Aparelho</div>
-        <div class="opcoes c4">${FAIXAS.map(([k,r])=>{ const e=est(a.btu,a.tipo); const p = k==='cliente'?'só instalação':brl(e[k]*(1+(Q.margemAp||0)/100));
+        ${c&&a.btu<ind?'<div class="aviso">Fraco pra esse cômodo: pode não gelar.</div>':''}
+        ${c>30000?'<div class="aviso">Cômodo grande: melhor dividir em dois aparelhos.</div>':''}</div>
+      <div class="campo"><div class="pergunta">Aparelho</div>
+        <div class="opcoes" style="grid-template-columns:1fr 1fr">${FAIXAS.map(([k,r])=>{ const e=est(a.btu,a.tipo); const p = k==='cliente'?'só instalação':brl(e[k]*(1+(Q.margemAp||0)/100));
           return `<button class="op ${a.faixa===k&&(a.modelo===''||k==='cliente')?'on':''}" data-faixa="${k}">${r}<small>${p}</small></button>`; }).join('')}</div>
         ${a.modelo!==''&&B.aparelhos[a.modelo]?`<div class="sub" style="margin-top:6px">Modelo: ${esc(B.aparelhos[a.modelo].nome)}</div>`:''}</div>
-      <div class="linha"><div>Distância entre as partes<span class="sub">até 3 m já vem na instalação${a.metros>15?' · <b style="color:var(--warn)">confere o máximo no manual e cobra gás extra</b>':''}</span></div>
-        <div class="step"><button data-m="-1" aria-label="Menos">−</button><output>${nf(a.metros)} m</output><button data-m="1" aria-label="Mais">+</button></div></div>
-      <div class="liga">
-        <label class="chk"><input type="checkbox" data-k="suporte" ${a.suporte?'checked':''}> Suporte pra parte de fora</label>
-        <label class="chk"><input type="checkbox" data-k="eletrica" ${a.eletrica?'checked':''}> Tomada/disjuntor novo</label>
-      </div>
-      <details ${a.manual||a.tipo!=='inverter_quente_frio'||a.modelo!==''?'open':''}><summary>Mais opções</summary>
+      <div class="linha"><div>Metros de cano<span class="sub">até 3 m já está incluído${a.metros>15?' · <b style="color:var(--warn)">confere o máximo no manual</b>':''}</span></div>
+        <div class="step"><button data-m="-1" aria-label="Menos cano">−</button><output>${nf(a.metros)} m</output><button data-m="1" aria-label="Mais cano">+</button></div></div>
+      <details data-mais="${i}" ${arAberto.has(i)?'open':''}><summary>Mais opções</summary>
+        <label class="chk"><input type="checkbox" data-k="suporte" ${a.suporte?'checked':''}> Cobrar o suporte de fora</label>
+        <label class="chk"><input type="checkbox" data-k="eletrica" ${a.eletrica?'checked':''}> Fazer tomada ou disjuntor novo</label>
+        <label class="chk"><input type="checkbox" data-k="sol" ${a.sol?'checked':''}> Bate sol da tarde</label>
         <div class="duas campo" style="margin-top:8px">
-          <div><label>Pessoas no cômodo</label><input data-k="pessoas" type="number" min="1" value="${a.pessoas}"></div>
-          <div><label>TV, PC e outros aparelhos</label><input data-k="eletronicos" type="number" min="0" value="${a.eletronicos}"></div>
+          <div><label>Pessoas no cômodo</label><input data-k="pessoas" type="number" inputmode="numeric" min="1" value="${a.pessoas}"></div>
+          <div><label>TV, PC e outros</label><input data-k="eletronicos" type="number" inputmode="numeric" min="0" value="${a.eletronicos}"></div>
         </div>
-        <div class="campo"><label class="chk"><input type="checkbox" data-k="sol" ${a.sol?'checked':''}> Bate sol da tarde / embaixo do telhado</label></div>
         <div class="campo"><label>Tipo</label><select data-k="tipo">${Object.entries(TIPOS).map(([k,v])=>`<option value="${k}" ${k===a.tipo?'selected':''}>${v}</option>`).join('')}</select></div>
-        <div class="campo"><label>Modelo específico (menor preço da internet)</label><select data-k="modelo">${modelos(a)}</select></div>
+        <div class="campo"><label>Escolher o modelo</label><select data-k="modelo">${modelos(a)}</select></div>
       </details>
     </div>`;
-  }).join('') : '<p class="sub" style="margin:0">Sem aparelho. Só serviços? Usa “Adicionar serviço” em Itens.</p>';
+  }).join('') : '';
+}
+app.addEventListener('toggle', e=>{ const i=e.target.dataset?.mais; if(i===undefined) return; if(e.target.open) arAberto.add(+i); else arAberto.delete(+i); }, true);
+// serviços mais pedidos, com + e −
+const CURTO = {higienizacao_ate12:'Limpeza até 12 mil BTU', higienizacao_18a30:'Limpeza de 18 a 30 mil', gas_r410a:'Gás R-410A', gas_r32:'Gás R-32', desinstalacao:'Tirar aparelho'};
+const RAPIDOS = Object.keys(CURTO);
+function renderServs(){
+  if(!$('servicosRapidos')) return;
+  const ids = [...RAPIDOS, ...Q.itens.map(i=>i.ref).filter(r=>r && !RAPIDOS.includes(r))];
+  $('servicosRapidos').innerHTML = [...new Set(ids)].map(id=>{ const n = Q.itens.filter(x=>x.ref===id).reduce((s,x)=>s+(+x.qtd||0),0), nome = CURTO[id]||nomePreco(id);
+    return `<div class="srv"><div>${esc(nome)}<span class="sub">${brl(mo(Q,id))}</span></div><div class="step"><button data-serv="${id}" data-d="-1" aria-label="Menos ${esc(nome)}" ${n?'':'disabled'}>−</button><output>${nf(n)}</output><button data-serv="${id}" data-d="1" aria-label="Mais ${esc(nome)}">+</button></div></div>`; }).join('');
+}
+app.addEventListener('click', e=>{ const b=e.target.closest('[data-serv]'); if(!b||!Q||travado(Q)) return;
+  const id=b.dataset.serv, d=+b.dataset.d, it=Q.itens.find(x=>x.ref===id);
+  if(it){ it.qtd=(+it.qtd||0)+d; if(it.qtd<=0) Q.itens=Q.itens.filter(x=>x!==it); } else if(d>0) Q.itens.push({id:uid(), ref:id, nome:nomePreco(id), qtd:1, unit:null, desc:0});
+  salvarQ(); atualizar(); document.querySelector(`[data-serv="${id}"][data-d="${d}"]`)?.focus(); });
+function renderResumo(o){
+  if(!$('resumo')) return;
+  $('resumo').innerHTML = o.linhas.length ? o.linhas.map(l=>`<div class="res"><span>${l.qtd!==1?nf(l.qtd)+(l.un==='m'?' m de ':' × '):''}${esc(l.nome||'Item')}${/^Ar \d+$|^Serviços$|^Outros itens$/.test(l.g)?'':` <span class="sub">${esc(l.g)}</span>`}</span><b>${brl2(linhaTotal(l))}</b></div>`).join('') : '<p class="sub">Nada ainda. Volta no passo 2.</p>';
 }
 const esquecerAp = i => { delete Q.ajustes[`ar${i}-ap`]; };
 function redesenharArs(foco){
@@ -806,10 +905,11 @@ function redesenharArs(foco){
 }
 app.addEventListener('click', e=>{
   const b = e.target.closest('button'); if(!b || !Q) return;
-  if(b.id==='btnAmb'){ Q.ars.push(arNovo()); redesenharArs(); document.querySelector('.ar:last-child [data-k="area"]')?.focus(); return; }
+  if(b.id==='btnAmb'){ Q.ars.push(arNovo()); redesenharArs(); document.querySelector('.ar:last-child')?.scrollIntoView({block:'start'}); window.scrollBy(0,-70); return; }
   const card = b.closest('.ar'); if(!card) return; const i = +card.dataset.i, a = Q.ars[i];
-  if(b.dataset.del!==undefined){ Q.ars.splice(i,1); Object.keys(Q.ajustes).forEach(k=>{ if(k.startsWith('ar')) delete Q.ajustes[k]; }); }
+  if(b.dataset.del!==undefined){ Q.ars.splice(i,1); arAberto.clear(); Object.keys(Q.ajustes).forEach(k=>{ if(k.startsWith('ar')) delete Q.ajustes[k]; }); }
   else if(b.dataset.btu){ a.btu=+b.dataset.btu; a.manual = a.btu!==indicado(carga(a)) || !carga(a); a.modelo=''; esquecerAp(i); delete Q.ajustes[`ar${i}-inst`]; }
+  else if(b.dataset.nome){ a.nome=b.dataset.nome; }
   else if(b.dataset.faixa){ a.faixa=b.dataset.faixa; a.modelo=''; esquecerAp(i); }
   else if(b.dataset.m){ a.metros=Math.max(0,a.metros+(+b.dataset.m)); }
   else return;
@@ -908,6 +1008,7 @@ function atualizar(soDireita){
   if(!Q || !$('totais')) return;
   const o = montar(Q); Q.total=o.total; Q.lucro=o.lucro;
   if(!soDireita) renderItens(o);
+  renderResumo(o); renderServs();
   const k = cond(Q), p = parcela(o.total, k), pix = o.total*(1-k.pix/100);
   $('totais').innerHTML = `
     <div class="tot-l"><span>Itens</span><span>${brl2(o.bruto)}</span></div>
@@ -932,11 +1033,10 @@ function atualizar(soDireita){
       return `<button data-trio="${f}" class="${atual===f?'on':''}"><span class="sub">${NOMES_FAIXA[f]}</span><b>${brl(m.total)}</b><span class="sub">${pp.n}x ${brl(pp.valor)}</span></button>`; }).join('');
   }
   $('barTotal').textContent = brl2(o.total);
-  $('barWhats').disabled = travado(Q);
 }
 
 // ================================================================ depois do aceite: agenda, recebimento e ordem de serviço
-const ETAPAS = {agendar:'A agendar', agendado:'Agendado', concluido:'Concluído'};
+const ETAPAS = {agendar:'Marcar o dia', agendado:'Marcado', concluido:'Feito'};
 const CHECKS_INST = ['Vácuo feito no sistema','Teste de vazamento','Dreno testado com água','Disjuntor e aterramento conferidos','Temperatura de saída conferida'];
 const CHECKS_GERAL = ['Testado com o cliente','Cliente orientado sobre filtro e controle','Local limpo'];
 const checks = q => [...(q.ars.length?CHECKS_INST:[]), ...CHECKS_GERAL];
@@ -982,6 +1082,7 @@ function desenharServico(){
   if(Q.status!=='aceito' || !Q.servico){ el.innerHTML=''; return; }
   const s=Q.servico, et=etapa(Q), f=falta(Q), feito=et==='concluido';
   const px = pixAberto && pixAberto.id===Q.id ? pixAberto : null;
+  const aberto = el.querySelector('.conf')?.open;
   el.innerHTML = `<div class="srv-grade">
     <section class="card">
       <div class="itens-cab"><h2>Serviço</h2><span class="badge et-${et}">${ETAPAS[et]}</span></div>
@@ -990,14 +1091,14 @@ function desenharServico(){
         <div><label for="sHora">Hora</label><input id="sHora" type="time" data-s="hora" value="${esc(s.hora)}" ${feito?'disabled':''}></div>
         <div><label for="sTec">Quem vai</label><input id="sTec" data-s="tecnico" value="${esc(s.tecnico)}" placeholder="Técnico" ${feito?'disabled':''}></div>
       </div>
+      <details class="conf"><summary>Conferência e número de série</summary><div class="checks">${checks(Q).map(c=>`<label class="chk"><input type="checkbox" data-check="${esc(c)}" ${s.checks[c]?'checked':''} ${feito?'disabled':''}> ${esc(c)}</label>`).join('')}</div>
       ${Q.ars.length?`<div class="campo"><div class="pergunta">Número de série</div>${Q.ars.map((a,i)=>`<input data-serie="${i}" style="margin-bottom:6px" value="${esc(s.series[i]||'')}" placeholder="${esc(a.nome||'Ar '+(i+1))} ${mil(a.btu)}" aria-label="Número de série, ${esc(a.nome||'Ar '+(i+1))}">`).join('')}</div>`:''}
-      <div class="pergunta">Conferência</div>
-      <div class="checks">${checks(Q).map(c=>`<label class="chk"><input type="checkbox" data-check="${esc(c)}" ${s.checks[c]?'checked':''} ${feito?'disabled':''}> ${esc(c)}</label>`).join('')}</div>
+      </details>
       ${feito?`<p class="sub">Concluído em ${dataBR(s.concluidoEm)}${C.garantia>0?` · garantia até ${dataBR(garantiaAte(Q))}`:''}</p>`:''}
       <div class="acoes" style="margin-top:14px">
         <button data-sv="os">Ordem de serviço</button>
         ${feito?`<button data-sv="avisarFim">Avisar o cliente</button><button class="fantasma" data-sv="voltar">Desfazer conclusão</button>`
-          :`<button data-sv="agenda" ${s.data?'':'disabled'}>Avisar o dia</button><button class="escuro" data-sv="concluir">✓ Concluir</button>`}
+          :`<button data-sv="agenda" ${s.data?'':'disabled'}>Avisar o dia</button><button class="escuro" data-sv="concluir">✓ Serviço feito</button>`}
       </div>
     </section>
     <section class="card">
@@ -1014,6 +1115,7 @@ function desenharServico(){
       ${px&&f>0?`<div class="pix"><div class="qr">${qrSvg(px.codigo)}</div><div><b>${brl2(px.valor)}</b><p class="sub">Confere o nome no app do banco antes de pagar.</p>
         <div class="acoes"><button data-sv="copiaPix">Copiar código</button><button data-sv="mandaPix">Mandar no WhatsApp</button></div></div></div>`:''}
     </section></div>`;
+  if(aberto) el.querySelector('.conf').open = true;
 }
 function qrSvg(t){ const qr = qrcode(0,'M'); qr.addData(t); qr.make(); return qr.createSvgTag({cellSize:4, margin:16, scalable:true}); }
 function valorDigitado(){
@@ -1035,7 +1137,7 @@ app.addEventListener('click', e=>{
   if(a==='avisarFim') mandar(Q, msgConcluido(Q));
   if(a==='concluir'){
     const n = checks(Q).filter(c=>!s.checks[c]).length;
-    if(n && !confirm(`${n===1?'Falta 1 item':`Faltam ${n} itens`} da conferência. Concluir mesmo assim?`)) return;
+    if(n && n<checks(Q).length && !confirm(`${n===1?'Falta 1 item':`Faltam ${n} itens`} da conferência. Concluir mesmo assim?`)) return;
     s.concluidoEm = hojeISO(); salvarServico(); toast('Serviço concluído'); }
   if(a==='voltar'){ s.concluidoEm = null; salvarServico(); }
   if(a==='metade') $('cobrar').value = dec(Math.min(falta(Q), r2(combinado(Q)/2)));
@@ -1057,18 +1159,15 @@ app.addEventListener('change', e=>{
 
 // ================================================================ página: serviços fechados
 let abaServ = 'fazer';
-const ABAS_SERV = [['fazer','A fazer'],['receber','A receber'],['concluido','Concluídos']];
+const ABAS_SERV = [['fazer','A fazer'],['receber','A receber'],['concluido','Feitos']];
 function paginaServicos(){
   const l = fechados(), de = k => l.filter(q=>etapa(q)===k), devendo = l.filter(q=>falta(q)>0), hoje = hojeISO();
-  const mes = l.flatMap(q=>q.servico.pagamentos).filter(p=>p.data.slice(0,7)===hoje.slice(0,7)).reduce((t,p)=>t+p.valor,0);
   const prox = de('agendado').filter(q=>q.servico.data>=hoje).sort(porDia)[0];
   app.innerHTML = `<div class="pg">
-    <div class="cab-lista"><div><h1>Serviços</h1><div class="sub">O que foi aceito: marcar, fazer e receber.</div></div></div>
+    <div class="cab-lista"><div><h1>Serviços</h1></div></div>
     <div class="kpis">
-      <div class="kpi"><span class="rot">A agendar</span><b>${de('agendar').length}</b><span class="sub">sem dia marcado</span></div>
-      <div class="kpi"><span class="rot">Agendados</span><b>${de('agendado').length}</b><span class="sub">${prox?`próximo ${dataBR(prox.servico.data)}`:'nenhum pela frente'}</span></div>
+      <div class="kpi"><span class="rot">A fazer</span><b>${de('agendar').length+de('agendado').length}</b><span class="sub">${prox?`próximo ${dataBR(prox.servico.data)}`:'nenhum dia marcado'}</span></div>
       <div class="kpi"><span class="rot">A receber</span><b>${brl(devendo.reduce((t,q)=>t+falta(q),0))}</b><span class="sub">${devendo.length} ${devendo.length===1?'cliente':'clientes'}</span></div>
-      <div class="kpi"><span class="rot">Recebido no mês</span><b>${brl(mes)}</b><span class="sub">anotado aqui</span></div>
     </div>
     <div class="abas">${ABAS_SERV.map(([k,r])=>`<button data-abaserv="${k}" class="${abaServ===k?'on':''}" aria-pressed="${abaServ===k}">${r}</button>`).join('')}</div>
     <div id="listaServ"></div></div>`;
@@ -1166,7 +1265,7 @@ window.addEventListener('afterprint', ()=>{ document.title = 'Orçamentos de Ar'
 
 // ================================================================ página: ajustes
 function paginaAjustes(){
-  app.innerHTML = `<div class="pg aju">
+  app.innerHTML = `<div class="pg aju simples">
     <h1 style="margin-bottom:20px">Ajustes</h1>
     <section class="card">
       <h2>Tua empresa</h2>
@@ -1178,13 +1277,13 @@ function paginaAjustes(){
         <div><label for="cfgDoc">CNPJ ou CPF <span id="cfgDocAviso" class="atraso">${esc(DocPix.avisoDoc(C.doc))}</span></label><input id="cfgDoc" data-cfg="doc" data-doc></div>
         <div><label for="cfgCidade">Cidade</label><input id="cfgCidade" data-cfg="cidade"></div>
       </div>
-      <div class="campo"><label for="cfgLogo">Logo (aparece no topo e no PDF)</label><input id="cfgLogo" type="file" accept="image/*"><img id="logoPrev" class="logo-prev" alt="" hidden></div>
-    </section>
-    <section class="card">
-      <h2>Pagamento e padrões</h2>
       <div class="duas"><div><label for="cfgPixTipo">Tipo da chave Pix</label><select id="cfgPixTipo" data-cfg="pixTipo">${Object.entries(DocPix.TIPOS_CHAVE).map(([v,r])=>`<option value="${v}">${r}</option>`).join('')}</select></div>
         <div><label for="cfgPix">Chave Pix</label><input id="cfgPix" data-cfg="pixChave" autocomplete="off"></div></div>
       <p class="sub campo" id="pixStatus" style="margin-top:6px"></p>
+      <div class="campo"><label for="cfgLogo">Logo (aparece no topo e no PDF)</label><input id="cfgLogo" type="file" accept="image/*"><img id="logoPrev" class="logo-prev" alt="" hidden></div>
+    </section>
+    <details class="card">
+      <summary>Pagamento, prazo e garantia</summary>
       <div class="duas campo">
         <div><label>Desconto no Pix (%)</label><input type="number" min="0" step="0.5" data-cfg="pix"></div>
         <div><label>Parcelas no cartão</label><input type="number" min="1" max="24" data-cfg="parcelas"></div>
@@ -1206,33 +1305,33 @@ function paginaAjustes(){
         <div><label>Tarifa de luz (R$/kWh)</label><input type="number" min="0" step="0.01" data-cfg="tarifa"></div>
         <div><label>Horas de uso por dia</label><input type="number" min="1" max="24" data-cfg="horas"></div>
       </div>
-    </section>
-    <section class="card">
-      <h2>Meus preços de serviço</h2>
+    </details>
+    <details class="card">
+      <summary>Meus preços</summary>
       <p class="sub">Começam no valor normal do mercado. Troca pelo que tu cobra.</p>
       <div class="opcoes c3 campo" id="preencher">
         <button data-p="min">Usar mínimo</button><button data-p="tipico">Usar normal</button><button data-p="max">Usar máximo</button>
       </div>
       <div id="tabPrecos"></div>
-    </section>
-    <section class="card"><details><summary>Custos de material (pro cálculo do lucro)</summary><div id="tabCustos" style="margin-top:6px"></div></details></section>
-    <section class="card">
-      <h2>Base de preços dos aparelhos</h2>
+    </details>
+    <details class="card"><summary>Quanto gasto de material</summary><div id="tabCustos"></div></details>
+    <details class="card">
+      <summary>Preços dos aparelhos</summary>
       <div id="estat" class="rolar"></div>
       <details><summary>De onde vêm os preços</summary><div class="fontes" id="fontes"></div></details>
-    </section>
-    <section class="card">
-      <h2>Assistente de IA</h2>
+    </details>
+    <details class="card">
+      <summary>Assistente de IA</summary>
       <p class="sub">O assistente já funciona sem chave, no modo básico, que entende os pedidos comuns. Pra ele entender de tudo, liga o Gemini do Google, de graça: cria tua chave em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--acc)">aistudio.google.com/apikey</a> e cola aqui. Ela fica só neste aparelho e não vai na cópia de segurança. Com ela ligada, o pedido e o nome do cliente vão pro Google, que no plano grátis pode usar o conteúdo pra melhorar os produtos dele.</p>
       <div class="duas"><input id="chaveGemini" type="password" autocomplete="off" placeholder="Cola a chave aqui"><button id="btnChave">Salvar chave</button></div>
       <p class="sub" id="chaveStatus" style="margin-bottom:0"></p>
-    </section>
-    <section class="card">
-      <h2>Cópia de segurança</h2>
+    </details>
+    <details class="card">
+      <summary>Cópia de segurança</summary>
       <p class="sub">Tudo fica salvo neste navegador. Baixa uma cópia de vez em quando.</p>
       <div class="duas"><button id="btnExport">Baixar cópia</button><button id="btnImport">Restaurar cópia</button></div>
       <input type="file" id="arqImport" accept="application/json" hidden>
-    </section>
+    </details>
   </div>`;
   document.querySelectorAll('[data-cfg]').forEach(el=>{ el.value = C[el.dataset.cfg] ?? ''; });
   $('logoPrev').hidden = !C.logo; if(C.logo) $('logoPrev').src = C.logo;
@@ -1329,7 +1428,7 @@ function bolha(cls,txt,alertas){
 }
 async function pedir(texto){
   texto = texto.trim(); if(!texto || !Q) return;
-  $('pedido').value=''; bolha('eu',texto); $('chips').hidden=true;
+  $('pedido').value=''; bolha('eu',texto);
   const esp = bolha('ia pensando','Pensando'); $('btnPedir').disabled=true;
   const historico = conversa;
   try{
@@ -1439,7 +1538,7 @@ function statusChave(){
     $('chaveGemini').value = ''; $('chaveGemini').placeholder = chave ? '•••••••• (salva)' : 'Cola a chave aqui';
     $('btnChave').textContent = chave ? 'Trocar chave' : 'Salvar chave';
   }
-  if($('iaStatus')) $('iaStatus').textContent = (chave || servidorIA) ? '' : 'Modo básico: entende pedidos comuns. Com a chave grátis do Gemini em Ajustes, ele entende de tudo.';
+  if($('iaStatus')) $('iaStatus').textContent = (chave || servidorIA) ? '' : '';
 }
 // Só pergunta pelo servidor local quando a página roda nele (no GitHub Pages essa chamada dava 404)
 if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))
