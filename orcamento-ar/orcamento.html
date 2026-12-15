@@ -7,6 +7,7 @@
 <script src="dados/base.js"></script>
 <script src="documento-pix.js"></script>
 <script src="vendor/qrcode.js"></script>
+<script src="assistente-basico.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#0B0B0C;--card:#151518;--ink:#F4F4F5;--mut:#A1A1AA;--line:#2A2A30;--acc:#22D3EE;--acc-ink:#04252B;--soft:#0E2A30;--warn:#FBBF24;--ok:#4ADE80;--bad:#F87171;
   --st-env-bg:rgba(255,181,71,.18);--st-env:#FFCF85;--st-ok-bg:rgba(49,196,141,.18);--st-ok:#7BE3B9;--st-bad-bg:rgba(255,105,76,.16);--st-bad:#FF9F8A}
@@ -1222,7 +1223,7 @@ function paginaAjustes(){
     </section>
     <section class="card">
       <h2>Assistente de IA</h2>
-      <p class="sub">O assistente usa o Gemini do Google, de graça. Cria tua chave em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--acc)">aistudio.google.com/apikey</a> e cola aqui. Ela fica só neste aparelho e não vai na cópia de segurança.</p>
+      <p class="sub">O assistente já funciona sem chave, no modo básico, que entende os pedidos comuns. Pra ele entender de tudo, liga o Gemini do Google, de graça: cria tua chave em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--acc)">aistudio.google.com/apikey</a> e cola aqui. Ela fica só neste aparelho e não vai na cópia de segurança. Com ela ligada, o pedido e o nome do cliente vão pro Google, que no plano grátis pode usar o conteúdo pra melhorar os produtos dele.</p>
       <div class="duas"><input id="chaveGemini" type="password" autocomplete="off" placeholder="Cola a chave aqui"><button id="btnChave">Salvar chave</button></div>
       <p class="sub" id="chaveStatus" style="margin-bottom:0"></p>
     </section>
@@ -1395,12 +1396,12 @@ async function geminiNavegador(texto, chave){
   const corpo = JSON.stringify({systemInstruction:{parts:[{text:p.sistema}]}, contents,
     generationConfig:{responseMimeType:'application/json', responseJsonSchema:p.esquema, temperature:0.2}});
   let ultimo = '';
-  for(let rodada=0; rodada<3; rodada++){
+  for(let rodada=0; rodada<2; rodada++){
     if(rodada) await espera(3000*rodada);
     for(const m of MODELOS){
       let r;
       try{
-        const ctl = new AbortController(), t = setTimeout(()=>ctl.abort(), 30000);
+        const ctl = new AbortController(), t = setTimeout(()=>ctl.abort(), 15000);
         r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,
           {method:'POST', headers:{'Content-Type':'application/json','x-goog-api-key':chave}, body:corpo, signal:ctl.signal});
         clearTimeout(t);
@@ -1418,17 +1419,18 @@ async function geminiNavegador(texto, chave){
       throw new Error(`O Gemini respondeu com erro ${r.status}. Tenta de novo.`);
     }
   }
-  if(ultimo===429) throw new Error('Passou do limite grátis do Google por agora. Espera um minuto e tenta de novo.');
-  if(ultimo==='rede') throw new Error('O Google não respondeu a tempo. Confere a internet e tenta de novo.');
-  throw new Error('O Google está sobrecarregado agora. Tenta de novo daqui a pouco.');
+  return null; // Google fora, cheio ou sem internet: quem chamou usa o assistente básico
 }
 async function perguntarIA(texto){
   const chave = lerChave();
-  if(chave) return geminiNavegador(texto, chave);
-  if(!servidorIA) throw new Error('Pra usar o assistente, coloca tua chave grátis do Gemini em Ajustes › Assistente de IA.');
-  const r = await fetch('/api/assistente',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({texto, estado:estadoParaIA(), historico:conversa})});
-  return r.json();
+  const basico = () => ({estado: AssistenteBasico.responder(texto, {...PADRAO_IA, ...estadoParaIA()})});
+  if(!chave && !servidorIA) return basico();
+  let j = null;
+  if(chave) j = await geminiNavegador(texto, chave);
+  else try{ const r = await fetch('/api/assistente',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({texto, estado:estadoParaIA(), historico:conversa})}); if(r.ok) j = await r.json(); }catch(e){ /* servidor caiu */ }
+  if(j && j.estado) return j;
+  const b = basico(); b.estado.resposta = 'O Gemini não respondeu agora, usei o modo básico. ' + b.estado.resposta; return b;
 }
 function statusChave(){
   const chave = lerChave();
@@ -1437,7 +1439,7 @@ function statusChave(){
     $('chaveGemini').value = ''; $('chaveGemini').placeholder = chave ? '•••••••• (salva)' : 'Cola a chave aqui';
     $('btnChave').textContent = chave ? 'Trocar chave' : 'Salvar chave';
   }
-  if($('iaStatus')) $('iaStatus').textContent = (chave || servidorIA) ? '' : 'Pra ligar o assistente, coloca tua chave grátis do Gemini em Ajustes. O resto funciona normal.';
+  if($('iaStatus')) $('iaStatus').textContent = (chave || servidorIA) ? '' : 'Modo básico: entende pedidos comuns. Com a chave grátis do Gemini em Ajustes, ele entende de tudo.';
 }
 // Só pergunta pelo servidor local quando a página roda nele (no GitHub Pages essa chamada dava 404)
 if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))
