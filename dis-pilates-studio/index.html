@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dis Pilates Studio · Bela Vista, São Paulo</title>
+<meta name="description" content="Estúdio de pilates em Bela Vista, São Paulo. Até 2 pessoas por aula e acompanhamento com fisioterapeuta. A aula experimental é gratuita.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#15122a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--fd:Fraunces,Georgia,serif;--ft:Inter,system-ui,sans-serif;--c:#7048e8;--e:#15122a;--l:#f3f0ff;--ink:#16181c;--mu:#6b7078;--line:rgba(0,0,0,.08);--gold:#f2c35b;--r:22px;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font:16px/1.65 var(--ft);color:var(--ink);background:#fcfbf9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.w{max-width:1160px;margin:0 auto;padding:0 22px}
+.serif{font-family:var(--fd);font-weight:600;letter-spacing:-.02em;font-weight:600}
+.aviso{background:#0b0b0c;color:#bdbdbd;font-size:12.5px;text-align:center;padding:7px 16px}.aviso b{color:#fff;font-weight:600}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--e) 82%,transparent);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
+nav .w{display:flex;align-items:center;gap:22px;height:68px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:-.01em;margin-right:auto}
+.mono{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:600 15px var(--fd);color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+nav .lk{font-size:14px;color:rgba(255,255,255,.72)}nav .lk:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px;padding:15px 24px;border-radius:999px;background:var(--c);color:#fff;box-shadow:0 14px 34px -14px var(--c),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 20px 40px -14px var(--c)}
+.btn svg{width:20px;height:20px}
+.ghost{display:inline-flex;align-items:center;gap:8px;padding:15px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:500}
+.ghost:hover{background:rgba(255,255,255,.08)}
+nav .btn{padding:10px 18px;font-size:14px}
+.hero{position:relative;color:#fff;background:var(--e);overflow:hidden;padding:96px 0 110px;isolation:isolate}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1;animation:flut 18s ease-in-out infinite alternate}
+.b1{width:520px;height:520px;background:var(--c);top:-160px;right:-120px}
+.b2{width:380px;height:380px;background:color-mix(in srgb,var(--c) 40%,#6c5ce7);bottom:-180px;left:-120px;animation-delay:-6s;opacity:.35}
+@keyframes flut{to{transform:translate(-40px,30px) scale(1.08)}}
+.grao{position:absolute;inset:0;z-index:-1;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .w{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:26px}
+.tag:before{content:"";width:28px;height:1px;background:var(--c)}
+.hero h1{font-size:clamp(40px,6.4vw,76px);line-height:1.02}
+.hero h1 em{font-style:italic;font-weight:500;background:linear-gradient(100deg,#fff,color-mix(in srgb,var(--c) 70%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(17px,2vw,19.5px);color:rgba(255,255,255,.74);max-width:44ch;margin:24px 0 36px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;margin-top:34px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:14px;color:rgba(255,255,255,.85)}
+.pill .st{color:var(--gold);letter-spacing:2px}
+.fone{position:relative;justify-self:center;width:min(300px,86vw);animation:sobe 1s var(--ease) both .15s}
+@keyframes sobe{from{opacity:0;transform:translateY(30px)}}
+.aparelho{position:relative;border-radius:44px;padding:11px;background:linear-gradient(145deg,#2a2d33,#0d0e10);box-shadow:0 0 0 1.5px #3a3d44,0 40px 80px -30px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.06)}
+.aparelho:before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:14px;background:#000;z-index:3}
+.tela{position:relative;border-radius:34px;background:#0b141a;overflow:hidden;aspect-ratio:9/18.5;display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;padding:12px 24px 4px;font:600 12px var(--ft);color:#e9edef}
+.wtop{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#1f2c33;color:#e9edef;font-size:13.5px;line-height:1.25;margin-top:16px}
+.wtop .mono{width:32px;height:32px;border-radius:50%;font-size:12px;flex:none}
+.wtop small{display:block;color:#8696a0;font-size:11.5px}
+.chat{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;background:#0b141a radial-gradient(circle at 20% 10%,rgba(255,255,255,.035),transparent 45%)}
+.msg{max-width:84%;padding:7px 10px 5px;border-radius:10px;font:13px/1.4 var(--ft);color:#e9edef;animation:msg .7s var(--ease) both}
+.msg.c{align-self:flex-end;background:#005c4b;border-top-right-radius:3px}
+.msg.l{align-self:flex-start;background:#202c33;border-top-left-radius:3px}
+.msg:nth-child(1){animation-delay:.5s}.msg:nth-child(2){animation-delay:1.3s}.msg:nth-child(3){animation-delay:2.1s}.msg:nth-child(4){animation-delay:2.9s}
+.msg time{display:block;text-align:right;font-size:10px;color:rgba(233,237,239,.55);margin-top:1px}
+@keyframes msg{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
+.campo{display:flex;gap:8px;align-items:center;padding:8px 10px 14px;background:#0b141a}
+.campo span{flex:1;background:#1f2c33;border-radius:20px;padding:8px 14px;color:#8696a0;font-size:12.5px}
+.campo i{width:34px;height:34px;border-radius:50%;background:#00a884;flex:none}
+.selo-g{display:flex;align-items:center;gap:12px;margin:18px auto 0;width:max-content;max-width:100%;background:#fff;color:var(--ink);border-radius:14px;padding:10px 16px;box-shadow:0 18px 40px -20px rgba(0,0,0,.5);font-size:13px;line-height:1.3}
+.selo-g b{font:600 24px var(--fd)}.selo-g span{color:#e3a008;letter-spacing:1px}
+.ticket{justify-self:center;width:min(380px,100%);background:#fff;color:var(--ink);border-radius:var(--r);padding:30px;box-shadow:0 40px 80px -30px rgba(0,0,0,.55);animation:sobe 1s var(--ease) both .15s}
+.ticket h3{font:600 22px var(--fd);margin-bottom:6px}.ticket>p{color:var(--mu);font-size:14px;margin-bottom:18px}
+.ticket ul{list-style:none;display:grid;gap:10px;margin-bottom:22px}.ticket li{display:flex;gap:10px;align-items:center;font-size:15px}
+.ticket li:before{content:"✓";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--l);color:var(--c);font-weight:700;font-size:12px;flex:none}
+.ticket .btn{width:100%;justify-content:center}
+.notao{justify-self:center;text-align:center;animation:sobe 1s var(--ease) both .15s}
+.notao strong{display:block;font:600 clamp(110px,16vw,190px)/.9 var(--fd);background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--c) 60%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+.notao .st{color:var(--gold);font-size:26px;letter-spacing:6px;margin:10px 0 6px}.notao p{color:rgba(255,255,255,.7)}
+.hero.claro{background:var(--l);color:var(--ink)}.hero.claro .sub,.hero.claro .tag{color:var(--mu)}.hero.claro .ghost{color:var(--ink);border-color:var(--line)}.hero.claro .pill{background:#fff;border-color:var(--line);color:var(--ink)}
+.hero.claro h1 em{background:linear-gradient(100deg,var(--e),var(--c));-webkit-background-clip:text;background-clip:text}.hero.claro .blob{opacity:.25}.hero.claro .grao{opacity:.04}
+.hero.inv .w>div:first-child{order:2}
+.marq{background:var(--c);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;font:500 18px var(--fd)}
+.marq div{display:inline-flex;gap:28px;animation:corre 32s linear infinite}.marq i{font-style:normal;opacity:.6}
+@keyframes corre{to{transform:translateX(-50%)}}
+section{padding:110px 0}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:48px}
+.cab h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;max-width:16ch}
+.cab p{color:var(--mu);max-width:40ch}
+.eyebrow{display:block;font:600 12.5px var(--ft);letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px 28px 32px;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
+.card:after{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;border-radius:50%;background:var(--c);opacity:0;filter:blur(60px);transition:opacity .5s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(0,0,0,.25);border-color:color-mix(in srgb,var(--c) 40%,transparent)}.card:hover:after{opacity:.18}
+.num{position:absolute;top:22px;right:24px;font:500 14px var(--fd);color:#b9bcc2}
+.ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:var(--c);background:var(--l);margin-bottom:22px}
+.card h3{font:600 21px var(--fd);letter-spacing:-.01em;margin-bottom:6px}.card p{color:var(--mu);font-size:15px}
+.escuro{background:var(--e);color:#fff}
+.escuro .cab p{color:rgba(255,255,255,.65)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:30px;background:rgba(255,255,255,.03)}
+.stat strong{display:block;font:600 clamp(40px,5vw,58px)/1 var(--fd);color:#fff;margin-bottom:10px}
+.stat span{color:rgba(255,255,255,.62);font-size:14.5px}
+.passos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:p}
+.passos li{position:relative;padding:30px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.passos b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--e);color:#fff;font:600 18px var(--fd);margin-bottom:18px;box-shadow:0 0 0 6px var(--l)}
+.passos p{font-size:16.5px}
+.galeria{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:14px}
+.ft{border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,var(--l),color-mix(in srgb,var(--c) 18%,#fff));display:grid;place-items:center;color:color-mix(in srgb,var(--c) 70%,#000)}
+.ft div{display:grid;place-items:center;gap:6px;opacity:.75}.ft small{font-size:13px}
+.f0{grid-row:span 2}.f3{grid-column:span 2}.f4{display:none}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:600 19px var(--fd)}
+summary::-webkit-details-marker{display:none}
+summary span{color:var(--c);font:400 26px var(--ft);line-height:1;transition:transform .3s}details[open] summary span{transform:rotate(45deg)}
+details p{color:var(--mu);margin-top:10px;max-width:60ch}
+.final{padding:0 0 110px}
+.box{position:relative;overflow:hidden;border-radius:32px;padding:72px 48px;text-align:center;color:#fff;background:var(--e);isolation:isolate}
+.box .blob{opacity:.5}
+.box h2{font-size:clamp(34px,5vw,58px);line-height:1.05;max-width:18ch;margin:0 auto 18px}
+.box p{color:rgba(255,255,255,.72);margin:0 auto 34px;max-width:44ch}
+footer{border-top:1px solid var(--line);padding:30px 0 100px;font-size:14px;color:var(--mu)}
+footer .w{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+.flut{position:fixed;right:20px;bottom:20px;z-index:30;width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 32px -10px rgba(0,0,0,.45)}
+.flut svg{width:30px;height:30px}
+.flut:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:pulso 2.4s ease-out infinite}
+@keyframes pulso{to{transform:scale(1.6);opacity:0}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0ms)}.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.msg,.fone,.ticket,.notao{opacity:1}}
+@media(max-width:900px){.hero .w,.faq{grid-template-columns:1fr}.grid,.passos{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.fone,.ticket,.notao{margin-top:28px}.hero.inv .w>div:first-child{order:0}nav .lk{display:none}}
+@media(max-width:600px){.hero{padding:64px 0 80px}.grid,.passos{grid-template-columns:1fr}section{padding:80px 0}.galeria{grid-template-columns:1fr 1fr;grid-template-rows:180px 140px 140px}.f0{grid-row:auto;grid-column:span 2}.f3{grid-column:auto}.f4{display:grid}.box{padding:56px 24px}.selo-g{left:-6px}nav .btn{display:none}}
+</style><style>.stat{min-width:0}.stat.txt strong{font-size:clamp(22px,2.3vw,30px);line-height:1.15}
+@media(max-width:900px){.stat{padding:22px 18px}.stat.txt strong{font-size:22px}}</style></head><body>
+<div class="aviso">Prévia feita pela <b>Genesis Innovation</b> para Dis Pilates Studio. Textos e fotos são de exemplo e a gente ajusta com vocês.</div>
+<nav><div class="w"><a class="logo" href="#"><span class="mono">DP</span>Dis Pilates Studio</a><a class="lk" href="#servicos">Serviços</a><a class="lk" href="#como">Como funciona</a><a class="lk" href="#duvidas">Dúvidas</a><a class="btn" href="https://wa.me/5511953615592?text=Oi%2C%20vim%20pelo%20site%20e%20quero%20agendar%20uma%20aula%20experimental"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg> WhatsApp</a></div></nav>
+<header class="hero "><span class="blob b1"></span><span class="blob b2"></span><span class="grao"></span><div class="w">
+<div><span class="tag">Estúdio de pilates · Bela Vista, São Paulo</span>
+<h1 class="serif">Mais força, postura e <em>bem-estar</em>, no seu ritmo.</h1>
+<p class="sub">Até 2 pessoas por aula e acompanhamento com fisioterapeuta. A aula experimental é gratuita.</p>
+<div class="acoes"><a class="btn" href="https://wa.me/5511953615592?text=Oi%2C%20vim%20pelo%20site%20e%20quero%20agendar%20uma%20aula%20experimental"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg> Quero agendar a aula experimental</a><a class="ghost" href="#servicos">Ver serviços ↓</a></div>
+<div class="pill"><span class="st">★★★★★</span>4,8 no Google · 55 avaliações</div></div>
+<div><div class="fone"><div class="aparelho"><div class="tela"><div class="sbar"><span>9:41</span><span>●●● ▮</span></div><div class="wtop"><span class="mono">DP</span><div>Dis Pilates Studio<small>online</small></div></div><div class="chat"><div class="msg c">Oi, vim pelo site e quero agendar uma aula experimental<time>09:41</time></div><div class="msg l">Oi! Qual o seu objetivo com o pilates? 🧘‍♀️<time>09:42</time></div><div class="msg c">Melhorar a postura, tenho dor nas costas<time>09:42</time></div><div class="msg l">Tenho aula experimental quarta às 18h, quer agendar?<time>09:43</time></div></div><div class="campo"><span>Mensagem</span><i></i></div></div></div></div><div class="selo-g"><b>4,8</b><div><span>★★★★★</span><br>55 avaliações no Google</div></div></div></div>
+</div></header>
+<div class="marq" aria-hidden="true"><div><span>Aula experimental gratuita</span><i>✦</i><span>Até 2 pessoas por aula</span><i>✦</i><span>Com fisioterapeuta</span><i>✦</i><span>Exercícios personalizados</span><i>✦</i><span>Postura e flexibilidade</span><i>✦</i><span>Ambiente equipado</span><i>✦</i><span>Aula experimental gratuita</span><i>✦</i><span>Até 2 pessoas por aula</span><i>✦</i><span>Com fisioterapeuta</span><i>✦</i><span>Exercícios personalizados</span><i>✦</i><span>Postura e flexibilidade</span><i>✦</i><span>Ambiente equipado</span><i>✦</i></div></div>
+<main>
+<section id="servicos"><div class="w">
+<div class="cab rv"><div><span class="eyebrow">Serviços</span><h2 class="serif">Um estúdio pra cuidar de você de perto.</h2></div><p>O que o estúdio oferece. Chama no WhatsApp pra tirar dúvida ou agendar a aula experimental.</p></div>
+<div class="grid"><article class="card rv" style="--d:0ms"><span class="num">01</span><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></div><h3>Aula experimental gratuita</h3><p>Pra conhecer o estúdio antes de começar.</p></article><article class="card rv" style="--d:70ms"><span class="num">02</span><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></div><h3>Até 2 pessoas por aula</h3><p>Atenção de perto do começo ao fim.</p></article><article class="card rv" style="--d:140ms"><span class="num">03</span><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></div><h3>Com fisioterapeuta</h3><p>Acompanhamento durante as aulas.</p></article><article class="card rv" style="--d:210ms"><span class="num">04</span><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></div><h3>Exercícios personalizados</h3><p>De acordo com a sua necessidade e o seu objetivo.</p></article><article class="card rv" style="--d:280ms"><span class="num">05</span><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3 9l9 5 9-5z"/><path d="M3 14l9 5 9-5"/></svg></div><h3>Postura e flexibilidade</h3><p>Objetivos que o pilates pode ajudar a trabalhar.</p></article><article class="card rv" style="--d:350ms"><span class="num">06</span><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg></div><h3>Ambiente equipado</h3><p>Espaço confortável e acolhedor.</p></article></div></div></section>
+<section class="escuro"><div class="w">
+<div class="cab rv"><div><span class="eyebrow">Confiança</span><h2 class="serif">Quem conhece, recomenda.</h2></div><p>A opinião de quem já foi atendido está no Google, aberta pra qualquer um ver.</p></div>
+<div class="stats"><div class="stat rv"><strong>4,8</strong><span>nota no Google</span></div><div class="stat rv" style="--d:80ms"><strong>55</strong><span>avaliações de clientes</span></div><div class="stat txt rv" style="--d:160ms"><strong>WhatsApp</strong><span>atendimento direto, sem formulário</span></div><div class="stat txt rv" style="--d:240ms"><strong>Bela Vista</strong><span>atendimento local</span></div></div></div></section>
+<section id="como"><div class="w">
+<div class="cab rv"><div><span class="eyebrow">Como funciona</span><h2 class="serif">Simples, do primeiro oi até o fim.</h2></div><p>Sem burocracia: tudo acontece numa conversa.</p></div>
+<ol class="passos"><li class="rv" style="--d:0ms"><b>1</b><p>Chama no WhatsApp e conta o seu objetivo</p></li><li class="rv" style="--d:90ms"><b>2</b><p>Agenda a aula experimental</p></li><li class="rv" style="--d:180ms"><b>3</b><p>Começa com acompanhamento de perto</p></li></ol></div></section>
+<section style="padding-top:0"><div class="w">
+<div class="cab rv"><div><span class="eyebrow">Galeria</span><h2 class="serif">O estúdio.</h2></div><p>Aqui entram as fotos reais de vocês.</p></div>
+<div class="galeria"><figure class="ft f0 rv" style="--d:0ms"><div><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><small>Foto 1</small></div></figure><figure class="ft f1 rv" style="--d:60ms"><div><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><small>Foto 2</small></div></figure><figure class="ft f2 rv" style="--d:120ms"><div><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><small>Foto 3</small></div></figure><figure class="ft f3 rv" style="--d:180ms"><div><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><small>Foto 4</small></div></figure><figure class="ft f4 rv" style="--d:240ms"><div><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><small>Foto 5</small></div></figure></div></div></section>
+<section id="duvidas" style="padding-top:0"><div class="w faq">
+<div class="rv"><span class="eyebrow">Dúvidas</span><h2 class="serif" style="font-size:clamp(32px,4.6vw,52px);line-height:1.05">Perguntas frequentes.</h2></div>
+<div><details class="rv"><summary>Como eu agendo a aula experimental?<span>+</span></summary><p>É só chamar no WhatsApp contando o que você precisa. A resposta vem por lá mesmo, sem cadastro e sem formulário.</p></details><details class="rv"><summary>Onde vocês ficam?<span>+</span></summary><p>Na Avenida Brigadeiro Luís Antônio, na Bela Vista. Pede a localização no WhatsApp.</p></details><details class="rv"><summary>Quais as formas de pagamento?<span>+</span></summary><p>Consulta pelo WhatsApp as formas aceitas e as condições do momento.</p></details><details class="rv"><summary>A aula experimental é paga?<span>+</span></summary><p>Não, a primeira aula é gratuita. Chama no WhatsApp e escolhe o horário.</p></details></div></div></section>
+<div class="final"><div class="w"><div class="box rv"><span class="blob b1"></span><span class="grao"></span>
+<h2 class="serif">Vamos conversar?</h2><p>Manda uma mensagem agora e a gente responde pelo WhatsApp.</p>
+<a class="btn" href="https://wa.me/5511953615592?text=Oi%2C%20vim%20pelo%20site%20e%20quero%20agendar%20uma%20aula%20experimental"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg> (11) 95361-5592</a></div></div></div>
+</main>
+<footer><div class="w"><span>© Dis Pilates Studio · São Paulo, SP</span><span>Prévia: Genesis Innovation</span></div></footer>
+<a class="flut" href="https://wa.me/5511953615592?text=Oi%2C%20vim%20pelo%20site%20e%20quero%20agendar%20uma%20aula%20experimental" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg></a>
+<script>
+(()=>{const els=document.querySelectorAll('.rv');if(!('IntersectionObserver'in window)){els.forEach(x=>x.classList.add('on'));return}
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});els.forEach(x=>io.observe(x))})();
+</script>
+</body></html>
